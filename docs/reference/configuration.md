@@ -1,3 +1,7 @@
+---
+description: "Reference for Maglane instance configuration in data/settings.json, including protocols, checker, scraper, blacklists, and plugins."
+---
+
 # Configuration
 
 Global config is modeled by `config.Config` and persisted in `data/settings.json`.

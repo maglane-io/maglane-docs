@@ -8,15 +8,21 @@ const config: Config = {
   favicon: 'img/favicon.ico',
   headTags: [
     {tagName: 'link', attributes: {rel: 'icon', type: 'image/svg+xml', href: '/docs/img/favicon.svg'}},
+    {tagName: 'link', attributes: {rel: 'icon', type: 'image/png', sizes: '192x192', href: '/docs/img/icon-192.png'}},
+    {tagName: 'link', attributes: {rel: 'icon', type: 'image/png', sizes: '48x48', href: '/docs/img/favicon-48x48.png'}},
     {tagName: 'link', attributes: {rel: 'apple-touch-icon', href: '/docs/img/apple-touch-icon.png'}},
   ],
 
   future: {
     v4: true,
+    // default-v2 (VcsGitEager) keys files by absolute path while plugin-sitemap
+    // passes relative sourceFilePath, resulting in missing <lastmod> entries.
+    experimental_vcs: 'default-v1',
   },
 
   url: 'https://maglane.io',
   baseUrl: '/docs/',
+  trailingSlash: true,
 
   organizationName: 'maglane-io',
   projectName: 'maglane-docs',
@@ -38,7 +44,7 @@ const config: Config = {
       '@docusaurus/plugin-client-redirects',
       {
         redirects: [
-          {from: '/learn/how-magpie-works', to: '/learn/how-maglane-works'},
+          {from: '/learn/how-magpie-works', to: '/learn/how-maglane-works/'},
         ],
       },
     ],
@@ -59,6 +65,12 @@ const config: Config = {
           editUrl: 'https://github.com/maglane-io/maglane-docs/tree/main/',
         },
         blog: false,
+        sitemap: {
+          lastmod: 'date',
+          changefreq: null,
+          priority: null,
+          ignorePatterns: ['/docs/installation/'],
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -68,6 +80,16 @@ const config: Config = {
 
   themeConfig: {
     image: 'img/maglane-social-card.jpg',
+    metadata: [
+      {name: 'robots', content: 'index, follow, max-image-preview:large'},
+      {property: 'og:site_name', content: 'Maglane'},
+      {property: 'og:type', content: 'website'},
+      {property: 'og:image:type', content: 'image/jpeg'},
+      {property: 'og:image:width', content: '1200'},
+      {property: 'og:image:height', content: '630'},
+      {property: 'og:image:alt', content: 'Maglane: collect, check and rotate proxies on your own servers'},
+      {name: 'twitter:image:alt', content: 'Maglane: collect, check and rotate proxies on your own servers'},
+    ],
     colorMode: {
       respectPrefersColorScheme: true,
     },
@@ -147,7 +169,7 @@ const config: Config = {
             },
             {
               label: 'Installation',
-              to: '/getting-started/installation',
+              to: '/getting-started/installation/',
             },
           ],
         },
