@@ -3,6 +3,12 @@ description: "Find the current quick start, complete installation guide, and sou
 slug: /installation
 ---
 
+import Head from '@docusaurus/Head';
+
+<Head>
+  <meta name="robots" content="noindex, follow" />
+</Head>
+
 # Installation
 
 The installation guide is now under Getting started. Existing links to this

@@ -1,3 +1,7 @@
+---
+description: "Add and manage webpage scraping sources in Maglane to automatically discover proxies and track fetch health per source."
+---
+
 # Scraping Sources
 
 Scrape sources are webpage URLs Maglane fetches to discover proxies.

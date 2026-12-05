@@ -1,3 +1,7 @@
+---
+description: "Reference for Maglane background runtime jobs, producer and consumer routines, flush intervals, coordination, and shutdown order."
+---
+
 # Runtime Jobs
 
 Maglane starts several long-running routines on backend startup.

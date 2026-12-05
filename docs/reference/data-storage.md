@@ -1,3 +1,7 @@
+---
+description: "Data storage reference for Maglane covering PostgreSQL authoritative records, Redis active proxy queues, result streams, and derived views."
+---
+
 # Data Storage
 
 Read [results, storage, and replay](../backend/results-and-storage.md) for a

@@ -1,3 +1,7 @@
+---
+description: "Log in to the Maglane dashboard for the first time, create the initial admin account, and navigate your workspace pages."
+---
+
 # First login
 
 This guide starts after the stack is running. Use the
