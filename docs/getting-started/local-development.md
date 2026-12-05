@@ -1,3 +1,7 @@
+---
+description: "Set up a local development environment for Maglane with Go, Node.js, Angular, PostgreSQL, Redis, and Docusaurus."
+---
+
 # Local Development
 
 ## Prerequisites

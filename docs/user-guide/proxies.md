@@ -1,3 +1,7 @@
+---
+description: "Import, tag, filter, and manage IPv4, IPv6, and hostname proxies with credentials in Maglane via the dashboard and REST API."
+---
+
 # Managing Proxies
 
 For a guided first run, follow [your first proxy workflow](../learn/first-proxy.md).

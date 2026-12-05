@@ -1,3 +1,7 @@
+---
+description: "Start a local Maglane instance with Docker Compose, open the web dashboard, create your first account, and verify readiness."
+---
+
 # Quick start
 
 This guide starts a local Maglane installation. You will finish with the web

@@ -1,3 +1,7 @@
+---
+description: "How to run, verify, and maintain Maglane documentation in the maglane-docs Docusaurus repository."
+---
+
 # Documentation maintenance
 
 Docs live in the `maglane-docs` repository. When documentation accompanies a

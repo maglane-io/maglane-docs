@@ -1,3 +1,7 @@
+---
+description: "Interpret Maglane workspace dashboard metrics, proxy inventory counts, monthly check usage, reputation, country, and judge breakdowns."
+---
+
 # Dashboard
 
 Open `/dashboard` to see the selected workspace's totals and trends. Confirm

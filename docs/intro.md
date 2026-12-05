@@ -26,7 +26,7 @@ The web dashboard and API manage the same workspace resources.
     <p>Follow a route through the Go process, Redis scheduling, workspace checks, PostgreSQL results, and upstream selection.</p>
     <span className="docs-path__action">Explore the backend →</span>
   </Link>
-  <Link className="docs-path" to="/getting-started/quick-start">
+  <Link className="docs-path" to="/getting-started/quick-start/">
     <h2>Install Maglane</h2>
     <p>Start the Docker Compose stack, create your first account, and verify that the backend is ready.</p>
     <span className="docs-path__action">Open the quick start →</span>
