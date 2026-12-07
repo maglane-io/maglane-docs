@@ -57,7 +57,9 @@ credential ADR before changing that boundary.
 
 Use [local development](../getting-started/local-development.md) for the sibling
 checkout layout and development fixtures. Fixtures help UI work; live jobs
-and listeners remain stopped in fixture mode.
+and listeners remain stopped in fixture mode. To see the routing workflow end
+to end without provider credentials, start the
+[local demo](../getting-started/demo.md).
 
 For a docs change, follow [documentation maintenance](docs.md), including
 browser review of diagrams. Installation commands should be tested on

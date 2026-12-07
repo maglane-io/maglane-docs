@@ -1,0 +1,19 @@
+.figure {
+  margin: 0 0 var(--ifm-leading);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--docs-line);
+  border-radius: 8px;
+  background: #191919;
+}
+
+.caption {
+  margin-top: 0.5rem;
+  color: var(--docs-text-2);
+  font-size: 0.875rem;
+}

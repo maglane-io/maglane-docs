@@ -20,6 +20,7 @@ const sidebars: SidebarsConfig = {
       label: 'Getting started',
       items: [
         'getting-started/quick-start',
+        'getting-started/demo',
         'getting-started/installation',
         'getting-started/first-login',
         'getting-started/local-development',
@@ -44,6 +45,11 @@ const sidebars: SidebarsConfig = {
         'user-guide/ipgeolocation',
         'user-guide/searxng',
       ],
+    },
+    {
+      type: 'category',
+      label: 'Integrations',
+      items: ['integrations/scrapy'],
     },
     {
       type: 'category',
