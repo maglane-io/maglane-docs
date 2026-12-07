@@ -13,6 +13,16 @@ if [ -z "$DISTRIBUTION_INPUT" ]; then
 fi
 
 cd "$DOCS_DIR"
+
+# Optional build settings, such as CLOUDFLARE_BEACON_TOKEN, from an untracked
+# .env (see .env.example). Its values are exported, never printed.
+if [ -f "$DOCS_DIR/.env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$DOCS_DIR/.env"
+  set +a
+fi
+
 npm run build
 
 if ! distribution_repo="$(git -C "$DISTRIBUTION_INPUT" rev-parse --show-toplevel 2>/dev/null)"; then

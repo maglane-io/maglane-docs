@@ -13,9 +13,10 @@ import styles from './styles.module.css';
 
 /*
  * The desktop docs sidebar laid out like the Maglane dashboard's: the logo at
- * the top, the page tree in the middle, and the GitHub link and theme toggle
- * at the bottom where the dashboard keeps the account menu. Desktop docs pages
- * hide the top bar (see custom.css), so these replace its contents there.
+ * the top, the page tree in the middle, and the top bar's right-hand links
+ * (website, GitHub) and theme toggle at the bottom where the dashboard
+ * keeps the account menu. Desktop docs pages hide the top bar (see
+ * custom.css), so these replace its contents there.
  */
 function DocSidebarDesktop({path, sidebar, onCollapse, isHidden}: Props) {
   const {
@@ -26,9 +27,9 @@ function DocSidebarDesktop({path, sidebar, onCollapse, isHidden}: Props) {
   } = useThemeConfig();
   const logoLight = useBaseUrl(logo?.src ?? '');
   const logoDark = useBaseUrl(logo?.srcDark ?? logo?.src ?? '');
-  const github = items.find(
+  const footLinks = items.filter(
     (item): item is typeof item & {href: string} =>
-      typeof item.href === 'string' && item.href.includes('github.com'),
+      item.position === 'right' && typeof item.href === 'string',
   );
 
   return (
@@ -46,11 +47,17 @@ function DocSidebarDesktop({path, sidebar, onCollapse, isHidden}: Props) {
       </Link>
       <Content path={path} sidebar={sidebar} />
       <div className={styles.foot}>
-        {github && (
-          <Link className={styles.footLink} href={github.href}>
-            {github.label ?? 'GitHub'}
-          </Link>
-        )}
+        <div className={styles.footLinks}>
+          {footLinks.map((item) => (
+            <Link
+              key={item.href}
+              className={styles.footLink}
+              href={item.href}
+              {...(typeof item.target === 'string' && {target: item.target})}>
+              {item.label ?? String(item.html ?? '')}
+            </Link>
+          ))}
+        </div>
         <NavbarColorModeToggle className={styles.footToggle} />
       </div>
       {hideable && <CollapseButton onClick={onCollapse} />}

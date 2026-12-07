@@ -58,6 +58,13 @@
   border-top: 1px solid var(--docs-line);
 }
 
+.footLinks {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 2px;
+}
+
 .footLink {
   padding: 6px 10px;
   border-radius: 6px;
