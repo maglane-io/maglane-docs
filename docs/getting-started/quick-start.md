@@ -8,8 +8,9 @@ This guide starts a local Maglane installation. You will finish with the web
 dashboard, a first account, and a readiness check. You do not need a source
 checkout of the backend or frontend.
 
-If you are new to proxies, read [How Maglane works](../learn/how-maglane-works.md)
-first. For a public server, follow [deployment](../operations/deployment.md)
+To see a request rotate and fail over between two local upstream proxies before
+you connect your own, start the [local demo](demo.md) instead. If you are new to
+proxies, read [How Maglane works](../learn/how-maglane-works.md) first. For a public server, follow [deployment](../operations/deployment.md)
 and its production bootstrap policy after learning the local workflow.
 
 ## Prerequisites

@@ -2,6 +2,17 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
+// Cloudflare Web Analytics, like the website. The beacon is added to every
+// page only when a token is set at build time (CLOUDFLARE_BEACON_TOKEN, or the
+// website's VITE_CLOUDFLARE_BEACON_TOKEN); scripts/deploy-gh-pages.sh reads it
+// from an untracked .env. The beacon counts client-side route changes on its
+// own (it follows the History API); its "spa" option only turns that off.
+const cloudflareBeaconToken = (
+  process.env.CLOUDFLARE_BEACON_TOKEN ||
+  process.env.VITE_CLOUDFLARE_BEACON_TOKEN ||
+  ''
+).trim();
+
 const config: Config = {
   title: 'Maglane Docs',
   tagline: 'Documentation for Maglane, the self-hosted proxy manager',
@@ -12,6 +23,15 @@ const config: Config = {
     {tagName: 'link', attributes: {rel: 'icon', type: 'image/png', sizes: '48x48', href: '/docs/img/favicon-48x48.png'}},
     {tagName: 'link', attributes: {rel: 'apple-touch-icon', href: '/docs/img/apple-touch-icon.png'}},
   ],
+  scripts: cloudflareBeaconToken
+    ? [
+        {
+          src: 'https://static.cloudflareinsights.com/beacon.min.js',
+          defer: true,
+          'data-cf-beacon': JSON.stringify({token: cloudflareBeaconToken}),
+        },
+      ]
+    : [],
 
   future: {
     v4: true,
@@ -143,6 +163,19 @@ const config: Config = {
           position: 'left',
         },
         {
+          // Same site as the docs: open in this tab, without the external-link icon.
+          href: 'https://maglane.io/blog/',
+          html: 'Blog',
+          target: '_self',
+          position: 'left',
+        },
+        {
+          href: 'https://maglane.io/',
+          html: 'Website',
+          target: '_self',
+          position: 'right',
+        },
+        {
           href: 'https://github.com/maglane-io',
           label: 'GitHub',
           position: 'right',
@@ -171,11 +204,19 @@ const config: Config = {
               label: 'Installation',
               to: '/getting-started/installation/',
             },
+            {
+              label: 'Local demo',
+              to: '/getting-started/demo/',
+            },
           ],
         },
         {
           title: 'Community',
           items: [
+            {
+              label: 'Setup help',
+              href: 'https://github.com/maglane-io/maglane/discussions/new?category=setup-help',
+            },
             {
               label: 'Discord',
               href: 'https://discord.gg/7FWAGXzhkC',
@@ -188,6 +229,10 @@ const config: Config = {
             {
               label: 'Main Website',
               href: 'https://maglane.io/',
+            },
+            {
+              label: 'Blog',
+              href: 'https://maglane.io/blog/',
             },
             {
               label: 'GitHub',
