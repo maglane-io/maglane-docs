@@ -71,7 +71,9 @@ subscriptions. Add allowed resources again when appropriate.
 ## Configure enrichment
 
 Use `/plugins/geolite`, `/plugins/abuseipdb`, and `/plugins/ipgeolocation` for
-their integration settings. See [IPGeolocation.io](ipgeolocation.md) for its
+their integration settings. See [GeoLite](geolite.md) for local MaxMind country
+and ASN databases, [AbuseIPDB](abuseipdb.md) for abuse-report lookups, quota
+pacing, and reputation scoring, and [IPGeolocation.io](ipgeolocation.md) for its
 shared IP cache, credit budget, and optional security intelligence.
 These add location or reputation evidence when configured and available.
 They do not create a working proxy pool or replace checker validation.

@@ -42,6 +42,14 @@ const sidebars: SidebarsConfig = {
         'user-guide/checker-and-judges',
         'user-guide/account',
         'user-guide/admin',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Plugins',
+      items: [
+        'user-guide/geolite',
+        'user-guide/abuseipdb',
         'user-guide/ipgeolocation',
         'user-guide/searxng',
       ],
