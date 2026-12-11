@@ -434,6 +434,14 @@ body {
   max-width: 50rem;
 }
 
+/* Hub pages get the same column. Their 75% cap is a layered !important in
+ * docusaurus.theme-classic; an !important in the earlier infima layer wins. */
+@layer docusaurus.infima {
+  [class*='generatedIndexPage'] {
+    max-width: 50rem !important;
+  }
+}
+
 .markdown :not(pre) > code {
   border: 0;
   background: var(--docs-inset);

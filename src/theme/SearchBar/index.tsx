@@ -6,7 +6,9 @@ import SearchBar from '@theme-original/SearchBar';
 // - the results list id contains a space (it is built from two class names),
 //   so the combobox's aria-owns cannot point at it, and aria-controls is
 //   missing;
-// - the "See all results" link sits in the list without an option role.
+// - the "See all results" link sits in the list without an option role;
+// - on phones the clear button only shows while the box has focus, so pressing
+//   it blurred the box and hid the button before its click could clear.
 function labelSearch(root: HTMLElement) {
   root.querySelectorAll('[role="combobox"]:not([aria-label])').forEach((element) => {
     element.setAttribute('aria-label', 'Search the documentation');
@@ -27,6 +29,7 @@ function labelSearch(root: HTMLElement) {
   });
   root.querySelectorAll('button[class*="searchClearButton"]:not([aria-label])').forEach((element) => {
     element.setAttribute('aria-label', 'Clear search');
+    element.addEventListener('mousedown', (event) => event.preventDefault());
   });
 }
 

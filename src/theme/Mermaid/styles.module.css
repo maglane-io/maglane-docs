@@ -1,6 +1,6 @@
 /* Diagrams as dashboard panels, in the console skin's tokens (custom.css). */
 .figure {
-  position: relative;
+  container-type: inline-size;
   margin: 1.5rem 0;
   border: 1px solid var(--docs-line);
   border-radius: 8px;
@@ -66,33 +66,32 @@
 .actions {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
   margin-left: auto;
 }
 
+/*
+ * The hint takes room only when the diagram is wider than its panel. CSS
+ * decides that from the recorded width (--diagram-need, set on the figure)
+ * and the figure's own width, so the server-rendered caption is already
+ * right and showing the hint never moves the page. The SVG scrolls once its
+ * minimum width (see above) passes the panel minus its left padding.
+ */
 .scrollHint {
+  --excess: calc(min(var(--diagram-need, 0px), 32rem) - 100cqw + 1.25rem - 1px);
+  flex-shrink: 0;
+  max-width: clamp(0px, calc(var(--excess) * 1000), 20rem);
+  margin-right: clamp(0px, calc(var(--excess) * 1000), 0.75rem);
+  overflow: hidden;
   color: var(--docs-text-3);
   font-size: 12px;
   white-space: nowrap;
 }
 
-/* On phones nearly every diagram scrolls, so the hint keeps its place in the
- * caption. Wider screens float it over the diagram's corner instead, so a
- * caption never reserves room for a hint it will not show. */
-@media (min-width: 601px) {
-  .scrollHint {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    padding: 0.1rem 0.45rem;
-    border: 1px solid var(--docs-line);
-    border-radius: 4px;
-    background: var(--docs-bg);
-    pointer-events: none;
-  }
-}
-
 @media (max-width: 600px) {
+  .scrollHint {
+    --excess: calc(min(var(--diagram-need, 0px), 44rem) - 100cqw + 1.25rem - 1px);
+  }
+
   .actions {
     flex: 1 0 auto;
     justify-content: space-between;

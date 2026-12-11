@@ -211,7 +211,8 @@ export default function ExpandableMermaid(props: Props): ReactNode {
   }, [expanded]);
 
   return (
-    <figure ref={figure} className={styles.figure} data-diagram-key={key}>
+    <figure ref={figure} className={styles.figure} data-diagram-key={key}
+      style={size && {['--diagram-need' as string]: `${size[0]}px`}}>
       <div ref={viewport} className={`${styles.viewport} ${overflows ? styles.scrolls : ''}`} role="group"
         aria-label={overflows ? `${title}, scrolls sideways` : title}
         {...(overflows && {tabIndex: 0})}>
@@ -221,9 +222,8 @@ export default function ExpandableMermaid(props: Props): ReactNode {
       <figcaption className={styles.caption}>
         <span>{title}</span>
         <span className={styles.actions}>
-          {/* Always present, so showing it never changes the caption's height. */}
-          <span className={styles.scrollHint} aria-hidden="true"
-            style={{visibility: overflows ? 'visible' : 'hidden'}}>
+          {/* Shown by CSS from the recorded width; see .scrollHint. */}
+          <span className={styles.scrollHint} aria-hidden="true">
             Scroll sideways →
           </span>
           <button type="button" className={styles.action}
