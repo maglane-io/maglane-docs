@@ -1,10 +1,9 @@
 ---
 sidebar_label: Backup and recovery
-title: "Back up and restore Maglane"
 description: Make and rehearse a coordinated PostgreSQL, Redis, configuration, and key backup using the bundled Compose services.
 ---
 
-# Backup and recovery
+# Back up and restore Maglane
 
 A recoverable Maglane backup contains matching PostgreSQL and Redis state plus
 the configuration and keys that interpret it. A database dump alone leaves out

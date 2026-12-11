@@ -1,10 +1,9 @@
 ---
 sidebar_label: Dashboard
-title: "Maglane dashboard and proxy metrics"
 description: "Interpret Maglane workspace dashboard metrics, proxy inventory counts, monthly check usage, reputation, country, and judge breakdowns."
 ---
 
-# Dashboard
+# Maglane dashboard and proxy metrics
 
 Open `/dashboard` to see the selected workspace's totals and trends. Confirm
 the workspace in the top bar before comparing numbers with another member.

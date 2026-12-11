@@ -1,10 +1,9 @@
 ---
 sidebar_label: Troubleshooting
-title: "Troubleshoot Maglane setup and runtime"
 description: Diagnose startup, authentication, workspace, checker, scraping, listener, email, and build failures with concrete next steps.
 ---
 
-# Troubleshooting
+# Troubleshoot Maglane setup and runtime
 
 Start with the first failing step in the workflow. A successful login does not
 prove a workspace request is authorized; a successful import does not prove a

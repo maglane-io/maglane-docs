@@ -59,8 +59,11 @@ function DocSidebarDesktop({path, sidebar, onCollapse, isHidden}: Props) {
               key={item.href}
               className={styles.footLink}
               href={item.href}
-              {...(typeof item.target === 'string' && {target: item.target})}>
+              // Same-site links (target _self) open in this tab and keep the
+              // referrer; others open a new tab and say so.
+              {...(item.target === '_self' ? {target: '_self', rel: 'noopener'} : {})}>
               {item.label ?? String(item.html ?? '')}
+              {item.target !== '_self' && <span className="sr-only"> (opens in a new tab)</span>}
             </Link>
           ))}
         </div>

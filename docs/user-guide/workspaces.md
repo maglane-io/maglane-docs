@@ -1,10 +1,9 @@
 ---
 sidebar_label: Workspaces
-title: "Maglane workspaces, members, and roles"
 description: Share a workspace, choose member roles, manage invitations, and understand active-route capacity with worked examples.
 ---
 
-# Workspaces
+# Maglane workspaces, members, and roles
 
 A workspace is Maglane's resource, collaboration, capacity, and subscription boundary. Every account has at least one workspace. A workspace owns its managed proxies, tags, judges, scrape sources, rotators, operational settings, usage, and subscription.
 

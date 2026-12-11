@@ -7,37 +7,17 @@
 // Google Chrome, or set CHROME_PATH to another Chrome or Chromium binary.
 // A diagram without a recorded size still works; it only reserves a default
 // height while it loads.
-import {createServer} from 'node:http';
 import {readFile, writeFile} from 'node:fs/promises';
-import {extname, join, normalize} from 'node:path';
+import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
+import {serveBuild} from './serve-build.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const buildDir = join(root, 'build');
 const output = join(root, 'src/theme/Mermaid/diagramSizes.json');
-const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml'};
 
-// Serve build/ under /docs/ like production: files as-is, folders as index.html.
-const server = createServer(async (request, response) => {
-  const path = normalize(decodeURIComponent(new URL(request.url, 'http://x').pathname));
-  if (!path.startsWith('/docs/')) {
-    response.writeHead(404).end();
-    return;
-  }
-  let file = join(buildDir, path.slice('/docs/'.length));
-  if (path.endsWith('/')) file = join(file, 'index.html');
-  try {
-    const body = await readFile(file);
-    response.writeHead(200, {'content-type': types[extname(file)] ?? 'application/octet-stream'}).end(body);
-  } catch {
-    response.writeHead(404).end();
-  }
-});
-await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-const base = `http://127.0.0.1:${server.address().port}/docs/`;
-
+const {server, url: base} = await serveBuild();
 const sitemap = await readFile(join(buildDir, 'sitemap.xml'), 'utf8');
 const pages = [...sitemap.matchAll(/<loc>https:\/\/[^/]+\/docs\/([^<]*)<\/loc>/g)].map((match) => match[1]);
 

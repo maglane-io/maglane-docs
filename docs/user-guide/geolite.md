@@ -1,10 +1,9 @@
 ---
 sidebar_label: GeoLite
-title: "GeoLite plugin: MaxMind country and ASN data"
 description: Configure MaxMind GeoLite2 country and ASN database downloads and local proxy IP enrichment.
 ---
 
-# GeoLite
+# GeoLite plugin: MaxMind country and ASN data
 
 The optional GeoLite plugin downloads MaxMind's `GeoLite2-Country` and
 `GeoLite2-ASN` databases and enriches literal-IP proxies locally with country,

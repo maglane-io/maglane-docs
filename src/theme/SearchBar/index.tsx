@@ -1,11 +1,29 @@
 import React, {useEffect, useRef, type ComponentProps, type ReactNode} from 'react';
 import SearchBar from '@theme-original/SearchBar';
 
-// The search plugin's autocomplete wrapper has role="combobox" without a name,
-// and its clear button is an unlabelled "✕". Name both once they render.
+// Patches the search plugin's autocomplete markup once it renders:
+// - its combobox, results list and clear button have no names;
+// - the results list id contains a space (it is built from two class names),
+//   so the combobox's aria-owns cannot point at it, and aria-controls is
+//   missing;
+// - the "See all results" link sits in the list without an option role.
 function labelSearch(root: HTMLElement) {
   root.querySelectorAll('[role="combobox"]:not([aria-label])').forEach((element) => {
     element.setAttribute('aria-label', 'Search the documentation');
+  });
+  root.querySelectorAll('[role="listbox"]:not([aria-label])').forEach((element) => {
+    element.setAttribute('aria-label', 'Search results');
+  });
+  root.querySelectorAll('[role="listbox"][id*=" "]').forEach((list) => {
+    const id = list.id.replace(/\s+/g, '-');
+    list.id = id;
+    root.querySelectorAll('input[role="combobox"]').forEach((input) => {
+      input.setAttribute('aria-owns', id);
+      input.setAttribute('aria-controls', id);
+    });
+  });
+  root.querySelectorAll('[role="listbox"] [class*="hitFooter"] a:not([role])').forEach((element) => {
+    element.setAttribute('role', 'option');
   });
   root.querySelectorAll('button[class*="searchClearButton"]:not([aria-label])').forEach((element) => {
     element.setAttribute('aria-label', 'Clear search');

@@ -265,12 +265,24 @@ body {
   color: var(--docs-text);
 }
 
-.menu__list-item-collapsible,
-.menu__list-item-collapsible:hover,
-.menu__list-item-collapsible--active,
-.menu__list-item-collapsible--active:hover {
+/* Infima forces category links transparent with a layered !important, which
+ * an unlayered rule cannot override, so category rows paint their highlight
+ * on the row (the link and its caret) instead. */
+.menu__list-item-collapsible {
   border-radius: 6px;
   background: transparent;
+}
+
+.menu__list-item-collapsible:hover {
+  background: var(--docs-hover);
+}
+
+.menu__list-item-collapsible:has(> .menu__link[aria-current='page']) {
+  background: var(--docs-accent-bg);
+}
+
+.menu__list-item-collapsible > .menu__link[aria-current='page'] {
+  color: var(--docs-accent);
 }
 
 .menu__link--sublist.menu__link--active {
@@ -415,10 +427,9 @@ body {
   text-decoration-color: currentColor;
 }
 
-/* Keep pages without a table of contents, such as the home page, at a
- * readable line length. (DocItem only adds docItemCol when it shows a TOC.) */
-main .row > .col:not([class*='docItemCol']) > [class*='docItemContainer'] {
-  max-width: 54rem;
+/* Keep doc pages at a readable line length on wide screens. */
+.theme-doc-markdown {
+  max-width: 50rem;
 }
 
 .markdown :not(pre) > code {
@@ -710,6 +721,12 @@ main .row > .col:not([class*='docItemCol']) > [class*='docItemContainer'] {
   color: var(--docs-text-3);
 }
 
+button[class*='searchClearButton'] {
+  min-width: 28px;
+  min-height: 28px;
+  color: var(--docs-text-2);
+}
+
 [class*='searchHintContainer'] kbd {
   border: 1px solid var(--docs-line-strong);
   border-radius: 4px;
@@ -766,10 +783,6 @@ main .row > .col:not([class*='docItemCol']) > [class*='docItemContainer'] {
   color: var(--docs-text);
 }
 
-.tabs-container > .margin-top--md {
-  margin-top: 0.75rem !important;
-}
-
 /* --------------------------------------------------- category hub pages */
 
 /* Generated category pages use the doc page's heading size and the landing
@@ -787,6 +800,14 @@ main .row > .col:not([class*='docItemCol']) > [class*='docItemContainer'] {
   border-radius: 8px;
   background: var(--docs-panel);
   box-shadow: none;
+}
+
+/* Infima's padding--lg is a layered !important, so the card padding has to
+ * join that layer to replace it. */
+@layer docusaurus.infima {
+  .theme-doc-card-container.padding--lg {
+    padding: 18px 20px !important;
+  }
 }
 
 .theme-doc-card-container:hover {
@@ -846,8 +867,15 @@ main .row > .col:not([class*='docItemCol']) > [class*='docItemContainer'] {
   }
 }
 
-/* Active category links keep the current-page highlight. */
-.menu__list-item-collapsible .menu__link[aria-current='page'] {
-  background: var(--docs-accent-bg) !important;
-  color: var(--docs-accent);
+/* Text for screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }

@@ -1,10 +1,9 @@
 ---
 sidebar_label: Security
-title: "Maglane security model"
 description: Understand Maglane's secret storage, Redis trust boundary, account and workspace authorization, and production network controls.
 ---
 
-# Security
+# Maglane security model
 
 Maglane holds proxy credentials and can make outbound network requests. Protect
 the services that store those credentials, restrict who can change operational

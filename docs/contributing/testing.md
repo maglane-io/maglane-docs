@@ -1,10 +1,9 @@
 ---
 sidebar_label: Testing
-title: "Testing Maglane"
 description: "Choose meaningful backend, frontend, docs, and distribution checks with isolated real-service fixtures."
 ---
 
-# Testing
+# Testing Maglane
 
 Choose checks by the behavior you changed, then follow the
 [contribution workflow](contributing.md) to open a pull request. A passing fast suite is useful,

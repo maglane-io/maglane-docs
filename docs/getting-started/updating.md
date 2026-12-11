@@ -1,13 +1,12 @@
 ---
 sidebar_label: Updating
-title: "Update Maglane"
 description: Update Maglane with the same Compose project, explicit migrations, verification, and a recoverable rollback plan.
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Updating
+# Update Maglane
 
 An update replaces the application images and may change the database schema.
 Plan a short maintenance window. Keep a coordinated backup of PostgreSQL,

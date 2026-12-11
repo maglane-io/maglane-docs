@@ -178,7 +178,9 @@ export default function ExpandableMermaid(props: Props): ReactNode {
   const key = diagramKey(props.value);
   const size = (diagramSizes as Record<string, number[]>)[key] as [number, number] | undefined;
   const [drawn, setDrawn] = useState(false);
-  useDiagramWidth(viewport, near, setOverflows);
+  // Measured from the start: the size placeholder can already be wider than
+  // the panel, which then needs to be a keyboard stop.
+  useDiagramWidth(viewport, true, setOverflows);
 
   // Drop the placeholder once Mermaid's SVG is in the viewport.
   useEffect(() => {
@@ -206,7 +208,8 @@ export default function ExpandableMermaid(props: Props): ReactNode {
 
   return (
     <figure ref={figure} className={styles.figure} data-diagram-key={key}>
-      <div ref={viewport} className={styles.viewport} role="group"
+      {overflows && <span className={styles.scrollHint} aria-hidden="true">Scroll sideways →</span>}
+      <div ref={viewport} className={`${styles.viewport} ${overflows ? styles.scrolls : ''}`} role="group"
         aria-label={overflows ? `${title}, scrolls sideways` : title}
         {...(overflows && {tabIndex: 0})}>
         {!drawn && size && <DiagramPlaceholder size={size} />}

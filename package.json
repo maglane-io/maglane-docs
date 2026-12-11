@@ -13,7 +13,9 @@
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
     "typecheck": "tsc",
-    "measure-diagrams": "node scripts/measure-diagrams.mjs"
+    "preview": "node scripts/serve-build.mjs",
+    "measure-diagrams": "node scripts/measure-diagrams.mjs",
+    "check-diagram-sizes": "node scripts/check-diagram-sizes.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

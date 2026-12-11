@@ -1,5 +1,6 @@
 /* Diagrams as dashboard panels, in the console skin's tokens (custom.css). */
 .figure {
+  position: relative;
   margin: 1.5rem 0;
   border: 1px solid var(--docs-line);
   border-radius: 8px;
@@ -31,8 +32,48 @@
   display: block;
   width: 100%;
   height: auto;
-  min-width: min(var(--diagram-width, 0px), 44rem);
+  min-width: min(var(--diagram-width, 0px), 32rem);
   margin: 0 auto;
+}
+
+/* On phones a wide diagram keeps more of its size, so its labels stay
+ * readable, and scrolls instead. */
+@media (max-width: 600px) {
+  .viewport :global(svg) {
+    min-width: min(var(--diagram-width, 0px), 44rem);
+  }
+}
+
+/* A diagram wider than its panel shows a fade at the edges it can scroll
+ * towards (background-attachment local/scroll) and a scroll hint. Both sit
+ * outside the layout, so they never move the page. */
+.scrolls {
+  background:
+    linear-gradient(to right, var(--docs-panel) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--docs-panel) 30%, transparent) right / 2rem 100% no-repeat local,
+    linear-gradient(to right, rgb(0 0 0 / 14%), transparent) left / 0.9rem 100% no-repeat scroll,
+    linear-gradient(to left, rgb(0 0 0 / 14%), transparent) right / 0.9rem 100% no-repeat scroll;
+}
+
+[data-theme='dark'] .scrolls {
+  background:
+    linear-gradient(to right, var(--docs-panel) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--docs-panel) 30%, transparent) right / 2rem 100% no-repeat local,
+    linear-gradient(to right, rgb(255 255 255 / 12%), transparent) left / 0.9rem 100% no-repeat scroll,
+    linear-gradient(to left, rgb(255 255 255 / 12%), transparent) right / 0.9rem 100% no-repeat scroll;
+}
+
+.scrollHint {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 2px 8px;
+  border: 1px solid var(--docs-line);
+  border-radius: 999px;
+  background: var(--docs-bg);
+  color: var(--docs-text-2);
+  font-size: 12px;
+  pointer-events: none;
 }
 
 .caption {
