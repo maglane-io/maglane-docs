@@ -25,14 +25,14 @@ flowchart TD
     subgraph Backend["One backend process"]
         API
         Listener
-        Workers["Checker, scraper, result consumers, jobs"]
+        Workers["Checker, scraper,<br/>result consumers, jobs"]
     end
     API --> PG["PostgreSQL"]
     Workers --> PG
     Workers --> Redis["Redis"]
     Listener --> PG
-    Workers --> Remote["Sources and judges through routes"]
-    Listener --> Upstream["Upstream proxies and targets"]
+    Workers --> Remote["Sources and judges<br/>through routes"]
+    Listener --> Upstream["Upstream proxies<br/>and targets"]
 ```
 
 ## Startup flow

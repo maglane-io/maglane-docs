@@ -27,14 +27,14 @@
  * Mermaid caps each SVG at its natural width. --diagram-width (set by the
  * component) lets the minimum apply only to diagrams that are wide anyway,
  * so narrow flowcharts are never scaled up into very tall images. A very
- * wide diagram keeps at least 55% of its size, so its labels stay readable,
+ * wide diagram keeps at least 70% of its size, so its labels stay readable,
  * and scrolls instead of shrinking further. .scrollHint repeats this formula.
  */
 .viewport :global(svg) {
   display: block;
   width: 100%;
   height: auto;
-  min-width: min(var(--diagram-width, 0px), max(32rem, var(--diagram-width, 0px) * 0.55));
+  min-width: min(var(--diagram-width, 0px), max(32rem, var(--diagram-width, 0px) * 0.7));
   margin: 0 auto;
 }
 
@@ -67,6 +67,7 @@
 
 .actions {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   margin-left: auto;
 }
@@ -79,7 +80,7 @@
  * minimum width (see above) passes the panel minus its left padding.
  */
 .scrollHint {
-  --excess: calc(min(var(--diagram-need, 0px), max(32rem, var(--diagram-need, 0px) * 0.55)) - 100cqw + 1.25rem - 1px);
+  --excess: calc(min(var(--diagram-need, 0px), max(32rem, var(--diagram-need, 0px) * 0.7)) - 100cqw + 1.25rem - 1px);
   flex-shrink: 0;
   max-width: clamp(0px, calc(var(--excess) * 1000), 20rem);
   margin-right: clamp(0px, calc(var(--excess) * 1000), 0.75rem);
@@ -95,7 +96,7 @@
   }
 
   .actions {
-    flex: 1 0 auto;
+    flex: 1 1 auto;
     justify-content: space-between;
   }
 }

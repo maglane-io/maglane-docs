@@ -97,11 +97,11 @@ Volumes retain data when containers are replaced.
 flowchart TD
     accTitle: The services in a Maglane installation
     accDescr: The browser uses the Angular frontend. Its API requests reach one Go backend, which uses PostgreSQL, Redis, and remote services. Proxy clients connect to backend listener ports.
-    Browser["Your browser"] -->|"localhost:5050"| Frontend["Frontend: Angular pages served by nginx"]
-    Frontend -->|"/api requests through nginx"| Backend["Backend: one Go process"]
-    Backend --> PG["PostgreSQL: saved resources and committed results"]
-    Backend --> Redis["Redis: schedules, coordination, result handoff"]
-    Backend --> Internet["Sources, judges, and upstream proxies"]
+    Browser["Your browser"] -->|"localhost:5050"| Frontend["Frontend: Angular pages<br/>served by nginx"]
+    Frontend -->|"/api requests<br/>through nginx"| Backend["Backend: one Go process"]
+    Backend --> PG["PostgreSQL: saved resources<br/>and committed results"]
+    Backend --> Redis["Redis: schedules, coordination,<br/>result handoff"]
+    Backend --> Internet["Sources, judges,<br/>and upstream proxies"]
     Client["Your proxy client"] -->|"allocated listener port"| Backend
 ```
 
