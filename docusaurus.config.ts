@@ -13,11 +13,39 @@ const cloudflareBeaconToken = (
   ''
 ).trim();
 
+// Geist and Geist Mono (SIL OFL, static/fonts/LICENSE-Geist.txt), the
+// typefaces of the Maglane dashboard, Latin subsets only. They are declared in
+// the page head with stable URLs, so the body font can be preloaded and is
+// usually ready before the first paint instead of swapping in afterwards.
+const latinRange =
+  'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
+const latinExtRange =
+  'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF';
+const fontFace = (family: string, file: string, range: string) =>
+  `@font-face{font-family:'${family}';font-style:normal;font-display:swap;font-weight:100 900;` +
+  `src:url(/docs/fonts/${file}) format('woff2-variations');unicode-range:${range}}`;
+const fontFaces = [
+  fontFace('Geist Variable', 'geist-latin-ext-wght-normal.woff2', latinExtRange),
+  fontFace('Geist Variable', 'geist-latin-wght-normal.woff2', latinRange),
+  fontFace('Geist Mono Variable', 'geist-mono-latin-wght-normal.woff2', latinRange),
+].join('');
+
 const config: Config = {
   title: 'Maglane Docs',
   tagline: 'Documentation for Maglane, the self-hosted proxy manager',
   favicon: 'img/favicon.ico',
   headTags: [
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'preload',
+        href: '/docs/fonts/geist-latin-wght-normal.woff2',
+        as: 'font',
+        type: 'font/woff2',
+        crossorigin: 'anonymous',
+      },
+    },
+    {tagName: 'style', attributes: {}, innerHTML: fontFaces},
     {tagName: 'link', attributes: {rel: 'icon', type: 'image/svg+xml', href: '/docs/img/favicon.svg'}},
     {tagName: 'link', attributes: {rel: 'icon', type: 'image/png', sizes: '192x192', href: '/docs/img/icon-192.png'}},
     {tagName: 'link', attributes: {rel: 'icon', type: 'image/png', sizes: '48x48', href: '/docs/img/favicon-48x48.png'}},
@@ -48,6 +76,7 @@ const config: Config = {
   projectName: 'maglane-docs',
 
   onBrokenLinks: 'throw',
+  baseUrlIssueBanner: false,
   onBrokenAnchors: 'throw',
 
   markdown: {
@@ -56,8 +85,25 @@ const config: Config = {
       onBrokenMarkdownLinks: 'throw',
     },
   },
-  themes: ['@docusaurus/theme-mermaid'],
-  clientModules: ['./src/fonts.ts'],
+  themes: [
+    '@docusaurus/theme-mermaid',
+    [
+      // Offline search: the index is built with the site, so it needs no
+      // crawler or third-party service.
+      '@easyops-cn/docusaurus-search-local',
+      {
+        hashed: 'filename',
+        indexBlog: false,
+        docsRouteBasePath: '/',
+        highlightSearchTermsOnTargetPage: false,
+        explicitSearchResultPath: true,
+        searchBarShortcutHint: true,
+        // Desktop doc pages show the search box in the left sidebar, so its
+        // results open to the right.
+        searchBarPosition: 'left',
+      },
+    ],
+  ],
 
   plugins: [
     [
@@ -83,13 +129,14 @@ const config: Config = {
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
           editUrl: 'https://github.com/maglane-io/maglane-docs/tree/main/',
+          showLastUpdateTime: true,
         },
         blog: false,
         sitemap: {
           lastmod: 'date',
           changefreq: null,
           priority: null,
-          ignorePatterns: ['/docs/installation/'],
+          ignorePatterns: ['/docs/installation/', '/docs/search/'],
         },
         theme: {
           customCss: './src/css/custom.css',
@@ -101,8 +148,11 @@ const config: Config = {
   themeConfig: {
     image: 'img/maglane-social-card.jpg',
     metadata: [
-      {name: 'robots', content: 'index, follow, max-image-preview:large'},
+      // Indexing is the default; this only allows large image previews, so the
+      // 404 page can still add noindex.
+      {name: 'robots', content: 'max-image-preview:large'},
       {property: 'og:site_name', content: 'Maglane'},
+      // Doc pages replace this with article (src/theme/DocItem/Metadata).
       {property: 'og:type', content: 'website'},
       {property: 'og:image:type', content: 'image/jpeg'},
       {property: 'og:image:width', content: '1200'},
@@ -147,32 +197,44 @@ const config: Config = {
     navbar: {
       title: 'Maglane',
       logo: {
-        alt: 'Maglane Docs Logo',
+        alt: '',
         src: 'img/maglane-logo.svg',
         srcDark: 'img/maglane-logo-dark.svg',
       },
       items: [
+        // These never show as active: the sidebar already marks the current
+        // section, and the search index would otherwise list the section
+        // twice in each result's path ("Backend internals › Backend internals").
         {
           to: '/learn/',
           label: 'Learn Maglane',
           position: 'left',
+          activeBaseRegex: '^$',
         },
         {
           to: '/backend/',
           label: 'Backend internals',
           position: 'left',
+          activeBaseRegex: '^$',
         },
         {
           // Same site as the docs: open in this tab, without the external-link icon.
           href: 'https://maglane.io/blog/',
           html: 'Blog',
           target: '_self',
+          // Keep the referrer for the website's analytics.
+          rel: 'noopener',
           position: 'left',
+        },
+        {
+          type: 'search',
+          position: 'right',
         },
         {
           href: 'https://maglane.io/',
           html: 'Website',
           target: '_self',
+          rel: 'noopener',
           position: 'right',
         },
         {
@@ -208,6 +270,14 @@ const config: Config = {
               label: 'Local demo',
               to: '/getting-started/demo/',
             },
+            {
+              label: 'REST API',
+              to: '/api/rest-overview/',
+            },
+            {
+              label: 'FAQ',
+              to: '/faq/',
+            },
           ],
         },
         {
@@ -227,12 +297,11 @@ const config: Config = {
           title: 'More',
           items: [
             {
-              label: 'Main Website',
-              href: 'https://maglane.io/',
+              // Same site as the docs: open in this tab, without the external-link icon.
+              html: '<a class="footer__link-item" href="https://maglane.io/">Website</a>',
             },
             {
-              label: 'Blog',
-              href: 'https://maglane.io/blog/',
+              html: '<a class="footer__link-item" href="https://maglane.io/blog/">Blog</a>',
             },
             {
               label: 'GitHub',
@@ -246,6 +315,7 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
+      additionalLanguages: ['bash', 'batch', 'http', 'ini', 'powershell'],
     },
   } satisfies Preset.ThemeConfig,
 };

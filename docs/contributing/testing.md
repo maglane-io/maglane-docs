@@ -1,10 +1,12 @@
 ---
+sidebar_label: Testing
 description: "Choose meaningful backend, frontend, docs, and distribution checks with isolated real-service fixtures."
 ---
 
-# Testing
+# Testing Maglane
 
-Choose checks by the behavior you changed. A passing fast suite is useful,
+Choose checks by the behavior you changed, then follow the
+[contribution workflow](contributing.md) to open a pull request. A passing fast suite is useful,
 but it does not establish PostgreSQL query cost, real Redis concurrency, or
 long-running checker capacity.
 
@@ -101,7 +103,7 @@ From `maglane-docs`:
 npm ci
 npm run typecheck
 npm run build
-npm run serve
+npm run preview
 ```
 
 The build checks internal links and anchors. Mermaid rendering is a browser

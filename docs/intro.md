@@ -1,14 +1,15 @@
 ---
+sidebar_label: Introduction
+title: Self-hosted proxy manager documentation
 sidebar_position: 1
 slug: /
-title: Maglane documentation
-description: Learn to run Maglane, manage a proxy pool, and understand the Go backend through guided workflows and diagrams.
 hide_table_of_contents: true
+description: "Documentation for Maglane, the self-hosted proxy manager: import and check proxies, build a healthy pool, and serve it through rotating proxy listeners."
 ---
 
 import Link from '@docusaurus/Link';
 
-# Understand your proxy pool
+# Understand your proxy pool with Maglane
 
 Maglane is a self-hosted proxy manager. You give it proxy addresses or webpages
 that list them. It checks those proxies repeatedly, records the results, and
@@ -29,12 +30,31 @@ manage the same workspace resources.
     <p>A guided afternoon for a first-time user. Learn the terms, import a route, read a check, and connect through a rotator.</p>
     <span className="docs-path__action">Follow the learning path →</span>
   </Link>
-  <Link className="docs-path" to="/backend/">
-    <h2>Inside the backend</h2>
-    <p>Follow a route through the Go process, Redis scheduling, workspace checks, PostgreSQL results, and upstream selection.</p>
-    <span className="docs-path__action">Explore the backend →</span>
+  <Link className="docs-path" to="/getting-started/quick-start/">
+    <h2>Install Maglane</h2>
+    <p>Run the installer, open the dashboard, create your first account, and check that every service is ready.</p>
+    <span className="docs-path__action">Open the quick start →</span>
   </Link>
 </div>
+
+## Find the right guide for you
+
+| You want to… | Read |
+| --- | --- |
+| Try rotation and failover locally in two minutes | [Try the local demo](getting-started/demo.md) |
+| Install Maglane with Docker Compose | [Quick start](getting-started/quick-start.md) and [installation](getting-started/installation.md) |
+| Route a Scrapy spider through one listener | [Route Scrapy through Maglane](integrations/scrapy.md) |
+| Understand proxies and the parts of Maglane | [How Maglane works](learn/how-maglane-works.md) |
+| Learn by doing | [Your first proxy workflow](learn/first-proxy.md) |
+| Add sources, tags, and alerts | [Build a pool that maintains itself](learn/automate-a-pool.md) |
+| Explain an empty pool or an unknown health result | [Observe and troubleshoot](learn/observe-and-troubleshoot.md) |
+| Migrate from Scrapoxy or mubeng | <a href="https://maglane.io/blog/">Maglane blog</a> |
+| Understand the implementation | [Backend internals](backend/index.md) and [architecture](reference/architecture.md) |
+| Look up a term | [Glossary](learn/glossary.md) |
+| Get a quick answer | [FAQ](faq.md) |
+| Add location, reputation, or source discovery | [Plugins](/plugins/) |
+| Look up a field or endpoint | [Configuration](reference/configuration.md), [environment variables](reference/environment-variables.md), or [REST API](api/rest-overview.md) |
+| Run a server for other people | [Deployment](operations/deployment.md), [security](operations/security.md), and [backups](operations/backup-and-recovery.md) |
 
 ## The whole workflow
 
@@ -57,22 +77,6 @@ Maglane works with proxies you supply or discover. A successful import only
 means Maglane accepted the route. A successful check means it passed a
 particular workspace's validation at that time. Neither guarantees that every
 target website will accept traffic through it.
-
-## Find the right guide for you
-
-| You want to… | Read |
-| --- | --- |
-| Try rotation and failover locally in two minutes | [Try the local demo](getting-started/demo.md) |
-| Install Maglane with Docker Compose | [Quick start](getting-started/quick-start.md) and [installation](getting-started/installation.md) |
-| Route a Scrapy spider through one listener | [Route Scrapy through Maglane](integrations/scrapy.md) |
-| Understand proxies and the parts of Maglane | [How Maglane works](learn/how-maglane-works.md) |
-| Learn by doing | [Your first proxy workflow](learn/first-proxy.md) |
-| Add sources, tags, and alerts | [Build a pool that maintains itself](learn/automate-a-pool.md) |
-| Explain an empty pool or an unknown health result | [Observe and troubleshoot](learn/observe-and-troubleshoot.md) |
-| Migrate from Scrapoxy or mubeng | [Maglane blog](https://maglane.io/blog/) |
-| Understand the implementation | [Backend internals](backend/index.md) |
-| Look up a field or endpoint | [Configuration](reference/configuration.md), [environment variables](reference/environment-variables.md), or [REST API](api/rest-overview.md) |
-| Run a server for other people | [Deployment](operations/deployment.md), [security](operations/security.md), and [backups](operations/backup-and-recovery.md) |
 
 ## Need help setting up?
 

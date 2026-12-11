@@ -1,8 +1,9 @@
 ---
+sidebar_label: Alerts
 description: Create a first alert, choose a measurement and scope, understand incident timing, and diagnose delivery failures.
 ---
 
-# Alerts
+# Proxy health alerts
 
 Open **Alerts** in the sidebar to monitor a rotating proxy's upstream pool or your whole workspace. Rules are opt-in. Creating a rule starts evaluation; Maglane does not create rules or send alert messages automatically for existing workspaces.
 

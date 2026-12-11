@@ -13,7 +13,8 @@ uses them. You can follow the explanations without knowing Go. Code links
 and named functions let you inspect the implementation afterward.
 
 If proxy routes, workspaces, or judges are unfamiliar, begin with
-[How Maglane works](../learn/how-maglane-works.md).
+[How Maglane works](../learn/how-maglane-works.md). For a one-page overview of
+the services and their connections, see [architecture](../reference/architecture.md).
 
 ## One process with several responsibilities
 

@@ -61,7 +61,8 @@ New work is scheduled through Redis and the checker. An imported route is
 first checked at its next scheduled time on the workspace's check cadence, so
 an import is spread across that cadence. Result persistence is also
 asynchronous. A large pool does not become healthy immediately after an
-upload.
+upload. The [dashboard](../user-guide/dashboard.md) shows the workspace's
+totals and trends as results arrive.
 
 On your own small learning installation, open the active route's Actions menu
 in the proxy list and choose **Check now**. This action is visible to instance

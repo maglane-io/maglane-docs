@@ -1,8 +1,9 @@
 ---
+sidebar_label: Rotating proxies
 description: "Create and manage Maglane rotating proxy endpoints over TCP, QUIC, and HTTP/3 to serve healthy upstream proxies to your applications."
 ---
 
-# Rotating Proxies
+# Rotating proxy listeners
 
 Rotating proxies let you expose stable listener endpoints while Maglane rotates upstream proxies from your healthy pool.
 

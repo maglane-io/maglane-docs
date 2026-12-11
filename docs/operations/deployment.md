@@ -1,8 +1,9 @@
 ---
+sidebar_label: Deployment
 description: Deploy Maglane with explicit network boundaries, production settings, migrations, persistent volumes, and graceful shutdown.
 ---
 
-# Deployment
+# Deploy Maglane in production
 
 The distribution repository supplies a Docker Compose stack with a frontend,
 backend, PostgreSQL, and Redis. Start with [Installation](../getting-started/installation.md)
@@ -25,7 +26,7 @@ or your host firewall. Those belong to the deployment configuration.
 ## Understand the network paths
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Deployment traffic and private services
     accDescr: Browser traffic reaches a TLS ingress and the frontend, whose API proxy forwards requests to the backend. Proxy clients connect separately to published rotating listener ports. The backend connects to private PostgreSQL and Redis services and to approved outbound destinations.
     B[Browser] -->|HTTPS| I[TLS ingress]
@@ -57,7 +58,7 @@ published ports in a Compose overlay.
 Keep the full ordered Compose selection consistent. On macOS/Linux, a production
 installation can persist it in `.env`:
 
-```dotenv
+```ini
 COMPOSE_FILE=docker-compose.yml:docker-compose.production.yml
 COMPOSE_PROJECT_NAME=maglane-production
 MAGLANE_ENV=production

@@ -1,8 +1,9 @@
 ---
+sidebar_label: Checker and judges
 description: "Configure Maglane proxy checker rules, HTTP/HTTPS/SOCKS4/SOCKS5 protocol profiles, judges, timeouts, retries, and workspace cadence."
 ---
 
-# Checker and Judges
+# Proxy checker and judges
 
 Checker behavior combines global instance settings and settings owned by the
 active workspace.

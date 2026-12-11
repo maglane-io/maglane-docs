@@ -123,11 +123,11 @@ PostgreSQL and Redis backups preserve those relationships.
 flowchart TD
     accTitle: Reads after statistics commit
     accDescr: Committed current evidence supports health and rotation. Reputation, proxy filters and source counts refresh asynchronously; dashboard snapshots rebuild when a request finds them out of date.
-    Commit["Committed history and latest evidence"] --> Route["Route health reads and TCP rotation eligibility"]
-    Commit --> Rep["Durable reputation refresh work"]
-    Commit --> Filters["Proxy filter/read-model refresh"]
-    Filters --> Sources["Coalesced source statistics refresh"]
-    Commit --> Dashboard["Dashboard snapshot rebuild on request"]
+    Commit["Committed history and latest evidence"] --> Route["Route health reads and<br/>TCP rotation eligibility"]
+    Commit --> Rep["Durable reputation<br/>refresh work"]
+    Commit --> Filters["Proxy filter/read-model<br/>refresh"]
+    Filters --> Sources["Coalesced source<br/>statistics refresh"]
+    Commit --> Dashboard["Dashboard snapshot<br/>rebuild on request"]
 ```
 
 Reputation, source counts, filters, and dashboard snapshots can lag history.

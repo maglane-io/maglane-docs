@@ -1,8 +1,9 @@
 ---
+sidebar_label: Security
 description: Understand Maglane's secret storage, Redis trust boundary, account and workspace authorization, and production network controls.
 ---
 
-# Security
+# Maglane security model
 
 Maglane holds proxy credentials and can make outbound network requests. Protect
 the services that store those credentials, restrict who can change operational
@@ -17,6 +18,14 @@ settings, and control where backend traffic can go. The
 | Redis queue | Queryable runtime payloads. | Plaintext by default. | Private networking, authentication, restricted ACLs, TLS for remote access, encrypted volumes and backups. |
 | Authorized API responses and exports | Returned when the request needs them. | Can be returned to an authorized workspace user. | HTTPS, suitable workspace roles, protected client logs and exported files. |
 | Backup bundle | Contains the captured service data and configuration. | Redis and configuration can contain readable secrets. | Encryption, restricted access, and a tested key recovery process. |
+
+:::warning[Redis holds readable proxy credentials]
+
+By default the Redis queue stores proxy usernames and passwords in plaintext.
+Never expose Redis to the internet: keep it on a private network with
+authentication and encrypted volumes and backups.
+
+:::
 
 Redis is trusted runtime infrastructure. `PROXY_QUEUE_ENCRYPT_CREDENTIALS=false`
 is intentional: the default checker reuses the stored route hash and performs

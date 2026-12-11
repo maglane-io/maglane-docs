@@ -15,15 +15,15 @@ Keeping these tasks separate avoids adding that work to each proxy check.
 flowchart TD
     accTitle: Coordination across backend replicas
     accDescr: Two backend instances share Redis route leases, a statistics consumer group, maintenance leadership locks, and PostgreSQL delivery claims. Each mechanism coordinates a different task.
-    A["Backend instance A"] --> Queue["Shared Redis route leases"]
+    A["Backend instance A"] --> Queue["Shared Redis<br/>route leases"]
     B["Backend instance B"] --> Queue
-    A --> Stream["Shared statistics consumer group"]
+    A --> Stream["Shared statistics<br/>consumer group"]
     B --> Stream
-    A --> Locks["Redis leadership locks for selected jobs"]
+    A --> Locks["Redis leadership locks<br/>for selected jobs"]
     B --> Locks
-    A --> Outbox["PostgreSQL claims for durable deliveries"]
+    A --> Outbox["PostgreSQL claims for<br/>durable deliveries"]
     B --> Outbox
-    Locks --> Maintenance["One lease holder runs that maintenance job"]
+    Locks --> Maintenance["One lease holder runs<br/>that maintenance job"]
 ```
 
 A **replica** is another backend process using the shared deployment's storage.

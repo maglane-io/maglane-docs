@@ -1,8 +1,9 @@
 ---
+sidebar_label: Architecture
 description: "System architecture reference for Maglane covering the Go API server, rotating proxy listeners, background workers, Angular UI, PostgreSQL, and Redis."
 ---
 
-# Architecture
+# Maglane architecture reference
 
 For a guided explanation with checkpoints and source links, read
 [backend internals](../backend/index.md). This page is the short system reference.
@@ -24,14 +25,14 @@ flowchart TD
     subgraph Backend["One backend process"]
         API
         Listener
-        Workers["Checker, scraper, result consumers, jobs"]
+        Workers["Checker, scraper,<br/>result consumers, jobs"]
     end
     API --> PG["PostgreSQL"]
     Workers --> PG
     Workers --> Redis["Redis"]
     Listener --> PG
-    Workers --> Remote["Sources and judges through routes"]
-    Listener --> Upstream["Upstream proxies and targets"]
+    Workers --> Remote["Sources and judges<br/>through routes"]
+    Listener --> Upstream["Upstream proxies<br/>and targets"]
 ```
 
 ## Startup flow
@@ -114,3 +115,11 @@ See the backend decision record
 `docs/adr/0005-make-workspaces-the-ownership-and-capacity-boundary.md` for the
 ownership trade-offs and `docs/adr/0006-use-account-bound-workspace-invitations.md`
 for the invitation model.
+
+## Related reference
+
+- [Data storage](data-storage.md): what PostgreSQL and Redis hold, and which
+  records are authoritative.
+- [Runtime jobs](runtime-jobs.md): the background routines inside the process.
+- [Backend internals](../backend/index.md): a guided walk through the same
+  components, with code links.

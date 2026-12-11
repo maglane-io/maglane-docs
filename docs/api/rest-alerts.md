@@ -2,7 +2,7 @@
 description: "Manage alert destinations, rules, incidents, and delivery retries with workspace-aware API workflows."
 ---
 
-# Alerts API
+# REST: alerts
 
 Alert rules, destinations, incidents, and deliveries belong to the selected
 workspace. Send a bearer token and `X-Workspace-ID`, or use the account's

@@ -17,7 +17,6 @@ export default function DemoVideo({caption}: {caption: string}) {
         poster={poster}
         width={1920}
         height={1080}
-        aria-label={caption}
       >
         <source src={src} type="video/mp4" />
         <a href={src}>Download the demo video (MP4)</a>

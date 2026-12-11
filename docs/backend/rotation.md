@@ -13,7 +13,7 @@ listener ports so creation can choose a usable instance.
 ## The two sides of a rotator
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: The two sides of a rotator
     accDescr: A client speaks the listener protocol and transport to Maglane. Maglane connects to the selected proxy using the upstream protocol over TCP.
     Client["Your application"] -->|"listener protocol + transport"| Listener["Maglane listener"]

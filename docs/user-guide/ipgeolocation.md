@@ -1,9 +1,9 @@
 ---
-title: IPGeolocation.io
+sidebar_label: IPGeolocation.io
 description: Configure cached IP location, network classification, and optional security intelligence.
 ---
 
-# IPGeolocation.io
+# IPGeolocation.io plugin: IP location data
 
 The optional IPGeolocation.io plugin enriches public, literal proxy IPs with
 location and network data. Routes with different ports or credentials share

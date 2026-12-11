@@ -102,6 +102,7 @@ See [authentication](authentication.md) and [workspace selection](rest-workspace
 | Create listener ports and select upstreams | [Rotating proxies](rest-rotating-proxies.md) |
 | Subscribe to webpages and inspect scrape outcomes | [Scrape sources](rest-scraping-sources.md) |
 | Configure threshold rules, destinations, and delivery retries | [Alerts](rest-alerts.md) |
+| Read and save notification read status | [Notifications](rest-notifications.md) |
 | Change instance settings, requeue, inspect releases/probes | [Admin and system](rest-admin-and-system.md) |
 | Select related read fields or update workspace settings | [GraphQL](graphql.md) |
 

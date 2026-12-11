@@ -1,9 +1,9 @@
 ---
-title: Glossary
+sidebar_label: Glossary
 description: Plain-language definitions of Maglane domain terms and the backend concepts used throughout the documentation.
 ---
 
-# Glossary
+# Proxy and Maglane glossary
 
 These terms have the same meaning in the user guides and backend lessons.
 The backend's [domain glossary](https://github.com/maglane-io/maglane-backend/blob/main/CONTEXT.md)

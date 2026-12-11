@@ -20,4 +20,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run check-diagram-sizes
       - run: npm run build
+      - name: Check that admonitions rendered
+        run: |
+          if grep -rl '<p>:::' build; then
+            echo "These pages show raw ::: admonition syntax. Use :::type[Title]." >&2
+            exit 1
+          fi

@@ -1,9 +1,11 @@
+/* Diagrams as dashboard panels, in the console skin's tokens (custom.css). */
 .figure {
+  container-type: inline-size;
   margin: 1.5rem 0;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 0.75rem;
+  border: 1px solid var(--docs-line);
+  border-radius: 8px;
   overflow: hidden;
-  background: var(--ifm-background-surface-color);
+  background: var(--docs-panel);
 }
 
 .viewport {
@@ -11,22 +13,92 @@
   overflow: auto;
 }
 
+/* Hold space while Mermaid loads, so the text below moves less. */
+.viewport:empty {
+  min-height: 10rem;
+}
+
 .viewport:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
+  outline: 2px solid var(--docs-accent);
   outline-offset: -3px;
 }
 
 /*
  * Mermaid caps each SVG at its natural width. --diagram-width (set by the
  * component) lets the minimum apply only to diagrams that are wide anyway,
- * so narrow flowcharts are never scaled up into very tall images.
+ * so narrow flowcharts are never scaled up into very tall images. A very
+ * wide diagram keeps at least 70% of its size, so its labels stay readable,
+ * and scrolls instead of shrinking further. .scrollHint repeats this formula.
  */
 .viewport :global(svg) {
   display: block;
   width: 100%;
   height: auto;
-  min-width: min(var(--diagram-width, 0px), 32rem);
+  min-width: min(var(--diagram-width, 0px), max(32rem, var(--diagram-width, 0px) * 0.7));
   margin: 0 auto;
+}
+
+/* On phones a wide diagram keeps more of its size, so its labels stay
+ * readable, and scrolls instead. */
+@media (max-width: 600px) {
+  .viewport :global(svg) {
+    min-width: min(var(--diagram-width, 0px), 44rem);
+  }
+}
+
+/* A diagram wider than its panel shows a fade at the edges it can scroll
+ * towards (background-attachment local/scroll) and a scroll hint. Both sit
+ * outside the layout, so they never move the page. */
+.scrolls {
+  background:
+    linear-gradient(to right, var(--docs-panel) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--docs-panel) 30%, transparent) right / 2rem 100% no-repeat local,
+    linear-gradient(to right, rgb(0 0 0 / 14%), transparent) left / 0.9rem 100% no-repeat scroll,
+    linear-gradient(to left, rgb(0 0 0 / 14%), transparent) right / 0.9rem 100% no-repeat scroll;
+}
+
+[data-theme='dark'] .scrolls {
+  background:
+    linear-gradient(to right, var(--docs-panel) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--docs-panel) 30%, transparent) right / 2rem 100% no-repeat local,
+    linear-gradient(to right, rgb(255 255 255 / 12%), transparent) left / 0.9rem 100% no-repeat scroll,
+    linear-gradient(to left, rgb(255 255 255 / 12%), transparent) right / 0.9rem 100% no-repeat scroll;
+}
+
+.actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-left: auto;
+}
+
+/*
+ * The hint takes room only when the diagram is wider than its panel. CSS
+ * decides that from the recorded width (--diagram-need, set on the figure)
+ * and the figure's own width, so the server-rendered caption is already
+ * right and showing the hint never moves the page. The SVG scrolls once its
+ * minimum width (see above) passes the panel minus its left padding.
+ */
+.scrollHint {
+  --excess: calc(min(var(--diagram-need, 0px), max(32rem, var(--diagram-need, 0px) * 0.7)) - 100cqw + 1.25rem - 1px);
+  flex-shrink: 0;
+  max-width: clamp(0px, calc(var(--excess) * 1000), 20rem);
+  margin-right: clamp(0px, calc(var(--excess) * 1000), 0.75rem);
+  overflow: hidden;
+  color: var(--docs-text-3);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .scrollHint {
+    --excess: calc(min(var(--diagram-need, 0px), 44rem) - 100cqw + 1.25rem - 1px);
+  }
+
+  .actions {
+    flex: 1 1 auto;
+    justify-content: space-between;
+  }
 }
 
 .caption {
@@ -35,10 +107,28 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  border-top: 1px solid var(--ifm-color-emphasis-300);
-  font-size: 0.8rem;
-  color: var(--ifm-color-emphasis-700);
+  padding: 0.6rem 0.75rem 0.6rem 1rem;
+  border-top: 1px solid var(--docs-line);
+  color: var(--docs-text-2);
+  font-size: 13px;
+}
+
+.action {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  white-space: nowrap;
+  border: 1px solid var(--docs-line-strong);
+  border-radius: 6px;
+  background: var(--docs-bg);
+  color: var(--docs-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.action:hover {
+  background: var(--docs-hover);
 }
 
 .dialog {
@@ -46,10 +136,10 @@
   max-width: 96vw;
   max-height: 92vh;
   padding: 0;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 0.75rem;
-  background: var(--ifm-background-surface-color);
-  color: var(--ifm-font-color-base);
+  border: 1px solid var(--docs-line);
+  border-radius: 8px;
+  background: var(--docs-panel);
+  color: var(--docs-prose);
 }
 
 .dialog::backdrop {
@@ -64,17 +154,26 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem;
-  background: var(--ifm-background-surface-color);
-  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  padding: 0.75rem 1rem;
+  background: var(--docs-panel);
+  border-bottom: 1px solid var(--docs-line);
 }
 
 .dialogHeader h2 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 16px;
 }
 
 .expanded :global(svg) {
   max-width: calc(var(--diagram-width, 40rem) * 1.5) !important;
   min-width: min(calc(var(--diagram-width, 0px) * 1.5), 40rem);
+}
+
+/* Takes the diagram's recorded size; see DiagramPlaceholder. */
+.placeholder {
+  visibility: hidden;
+}
+
+.viewport:has(:global(.docusaurus-mermaid-container)) .placeholder {
+  display: none;
 }

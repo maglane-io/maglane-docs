@@ -7,15 +7,16 @@ import {useThemeConfig} from '@docusaurus/theme-common';
 import CollapseButton from '@theme/DocSidebar/Desktop/CollapseButton';
 import Content from '@theme/DocSidebar/Desktop/Content';
 import NavbarColorModeToggle from '@theme/Navbar/ColorModeToggle';
+import SearchBar from '@theme/SearchBar';
 import type {Props} from '@theme/DocSidebar/Desktop';
 
 import styles from './styles.module.css';
 
 /*
  * The desktop docs sidebar laid out like the Maglane dashboard's: the logo at
- * the top, the page tree in the middle, and the top bar's right-hand links
- * (website, GitHub) and theme toggle at the bottom where the dashboard
- * keeps the account menu. Desktop docs pages hide the top bar (see
+ * the top with search under it, the page tree in the middle, and the top
+ * bar's links (blog, website, GitHub) and theme toggle at the bottom where
+ * the dashboard keeps the account menu. Desktop docs pages hide the top bar (see
  * custom.css), so these replace its contents there.
  */
 function DocSidebarDesktop({path, sidebar, onCollapse, isHidden}: Props) {
@@ -29,7 +30,7 @@ function DocSidebarDesktop({path, sidebar, onCollapse, isHidden}: Props) {
   const logoDark = useBaseUrl(logo?.srcDark ?? logo?.src ?? '');
   const footLinks = items.filter(
     (item): item is typeof item & {href: string} =>
-      item.position === 'right' && typeof item.href === 'string',
+      typeof item.href === 'string',
   );
 
   return (
@@ -42,9 +43,14 @@ function DocSidebarDesktop({path, sidebar, onCollapse, isHidden}: Props) {
             sources={{light: logoLight, dark: logoDark}}
           />
         )}
-        <span className={styles.brandTitle}>{title}</span>
-        <span className={styles.brandSuffix}>Docs</span>
+        <span>
+          <span className={styles.brandTitle}>{title}</span>{' '}
+          <span className={styles.brandSuffix}>Docs</span>
+        </span>
       </Link>
+      <div className={styles.search}>
+        <SearchBar />
+      </div>
       <Content path={path} sidebar={sidebar} />
       <div className={styles.foot}>
         <div className={styles.footLinks}>
@@ -53,8 +59,11 @@ function DocSidebarDesktop({path, sidebar, onCollapse, isHidden}: Props) {
               key={item.href}
               className={styles.footLink}
               href={item.href}
-              {...(typeof item.target === 'string' && {target: item.target})}>
+              // Same-site links (target _self) open in this tab and keep the
+              // referrer; others open a new tab and say so.
+              {...(item.target === '_self' ? {target: '_self', rel: 'noopener'} : {})}>
               {item.label ?? String(item.html ?? '')}
+              {item.target !== '_self' && <span className="sr-only"> (opens in a new tab)</span>}
             </Link>
           ))}
         </div>

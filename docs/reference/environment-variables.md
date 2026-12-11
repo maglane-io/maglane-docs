@@ -1,8 +1,9 @@
 ---
+sidebar_label: Environment variables
 description: Apply environment settings correctly and compare backend defaults, Compose overrides, units, and advanced worker controls.
 ---
 
-# Environment variables
+# Environment variables reference
 
 Environment variables configure the process or deployment. Workspace checker
 rules and most operational settings live in the application database instead.

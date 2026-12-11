@@ -18,6 +18,13 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Getting started',
+      link: {
+        type: 'generated-index',
+        title: 'Getting started with Maglane',
+        slug: '/getting-started/',
+        description:
+          'Try the local demo, install Maglane with Docker Compose, sign in for the first time, and keep your installation up to date.',
+      },
       items: [
         'getting-started/quick-start',
         'getting-started/demo',
@@ -31,6 +38,13 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'User guide',
+      link: {
+        type: 'generated-index',
+        title: 'Maglane user guide',
+        slug: '/user-guide/',
+        description:
+          'Use the Maglane dashboard: workspaces, proxies, rotating proxy listeners, scraping sources, the checker and judges, alerts, and account and admin settings.',
+      },
       items: [
         'user-guide/navigation',
         'user-guide/dashboard',
@@ -47,6 +61,13 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Plugins',
+      link: {
+        type: 'generated-index',
+        title: 'Maglane plugins',
+        slug: '/plugins/',
+        description:
+          'Optional plugins that enrich proxies with GeoLite and IPGeolocation.io location data, AbuseIPDB reputation, and SearXNG source discovery.',
+      },
       items: [
         'user-guide/geolite',
         'user-guide/abuseipdb',
@@ -57,6 +78,13 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Integrations',
+      link: {
+        type: 'generated-index',
+        title: 'Maglane integrations',
+        slug: '/integrations/',
+        description:
+          'Connect crawlers and HTTP clients to a Maglane rotating proxy listener.',
+      },
       items: ['integrations/scrapy'],
     },
     {
@@ -78,6 +106,13 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Reference',
+      link: {
+        type: 'generated-index',
+        title: 'Maglane reference',
+        slug: '/reference/',
+        description:
+          'Look up Maglane architecture, settings.json configuration, environment variables, runtime jobs, and data storage.',
+      },
       items: [
         'reference/architecture',
         'reference/configuration',
@@ -89,9 +124,9 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'API',
+      link: {type: 'doc', id: 'api/rest-overview'},
       items: [
         'api/authentication',
-        'api/rest-overview',
         'api/rest-auth-and-user',
         'api/rest-workspaces',
         'api/rest-alerts',
@@ -107,6 +142,13 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Operations',
+      link: {
+        type: 'generated-index',
+        title: 'Operating Maglane',
+        slug: '/operations/',
+        description:
+          'Run Maglane for other people: production deployment, performance validation, security, troubleshooting, and backups.',
+      },
       items: [
         'operations/deployment',
         'operations/performance-validation',
@@ -118,8 +160,8 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Contributing',
+      link: {type: 'doc', id: 'contributing/contributing'},
       items: [
-        'contributing/contributing',
         'contributing/testing',
         'contributing/docs',
       ],

@@ -2,7 +2,7 @@
 description: "Set up a local development environment for Maglane with Go, Node.js, Angular, PostgreSQL, Redis, and Docusaurus."
 ---
 
-# Local Development
+# Local development
 
 ## Prerequisites
 
@@ -45,7 +45,7 @@ The backend loads `.env` from its own working directory. The distribution's
 `.env` is not automatically loaded by a Go process in the sibling repository.
 Create `maglane-backend/.env` in your editor with the matching values:
 
-```dotenv
+```ini
 DB_HOST=127.0.0.1
 DB_PORT=5434
 DB_NAME=maglane

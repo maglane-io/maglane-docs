@@ -1,8 +1,9 @@
 ---
+sidebar_label: Configuration
 description: "Reference for Maglane instance configuration in data/settings.json, including protocols, checker, scraper, blacklists, and plugins."
 ---
 
-# Configuration
+# Configuration reference (settings.json)
 
 Global config is modeled by `config.Config` and persisted in `data/settings.json`.
 

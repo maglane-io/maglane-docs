@@ -45,11 +45,11 @@ flowchart TD
     accDescr: An account has workspace memberships. The workspace owns managed proxies, settings, operational resources, capacity, and usage. A managed proxy references a shared route.
     Account["User account"] --> Membership["Membership with workspace role"]
     Membership --> WS["Workspace"]
-    WS --> Managed["Managed proxy: state, credentials, failure streak"]
-    Managed --> Route["Shared route: host, port, credential fingerprint"]
-    WS --> Settings["Defaults, tag rules, judges"]
-    WS --> Other["Tags, sources, rotators, alerts"]
-    WS --> Capacity["Subscription capacity and usage"]
+    WS --> Managed["Managed proxy: state,<br/>credentials, failure streak"]
+    Managed --> Route["Shared route: host, port,<br/>credential fingerprint"]
+    WS --> Settings["Defaults, tag rules,<br/>judges"]
+    WS --> Other["Tags, sources,<br/>rotators, alerts"]
+    WS --> Capacity["Subscription capacity<br/>and usage"]
 ```
 
 The global route represents network identity. The managed proxy represents

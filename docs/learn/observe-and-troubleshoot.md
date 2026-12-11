@@ -14,17 +14,17 @@ interpret.
 flowchart TD
     accTitle: Diagnose the first failing stage
     accDescr: Check whether the route exists, is active, has current evidence, has a successful TCP check, and qualifies for rotation before investigating client traffic.
-    Visible{"Route appears in selected workspace?"}
-    Visible -->|"No"| Import["Read import report, workspace, and list filters"]
-    Visible -->|"Yes"| Active{"Lifecycle is active?"}
-    Active -->|"No"| State["Inspect pause reason and capacity"]
-    Active -->|"Yes"| Result{"Current check evidence exists?"}
-    Result -->|"No"| Check["Inspect schedule, settings, judges, and ingestion"]
-    Result -->|"Yes"| Healthy{"Matching TCP check succeeded?"}
-    Healthy -->|"No"| Failure["Inspect request error and workspace validation"]
-    Healthy -->|"Yes"| Pool{"Rotator pool contains route?"}
-    Pool -->|"No"| Filters["Inspect upstream protocol and pool filters"]
-    Pool -->|"Yes"| Traffic["Inspect listener access, auth, and target response"]
+    Visible(["Route appears in<br/>selected workspace?"])
+    Visible -->|"No"| Import["Read import report,<br/>workspace, and list filters"]
+    Visible -->|"Yes"| Active(["Lifecycle is active?"])
+    Active -->|"No"| State["Inspect pause reason<br/>and capacity"]
+    Active -->|"Yes"| Result(["Current check<br/>evidence exists?"])
+    Result -->|"No"| Check["Inspect schedule, settings,<br/>judges, and ingestion"]
+    Result -->|"Yes"| Healthy(["Matching TCP<br/>check succeeded?"])
+    Healthy -->|"No"| Failure["Inspect request error and<br/>workspace validation"]
+    Healthy -->|"Yes"| Pool(["Rotator pool<br/>contains route?"])
+    Pool -->|"No"| Filters["Inspect upstream protocol<br/>and pool filters"]
+    Pool -->|"Yes"| Traffic["Inspect listener access,<br/>auth, and target response"]
 ```
 
 ## No check result after import

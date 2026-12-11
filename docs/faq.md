@@ -1,8 +1,9 @@
 ---
+sidebar_label: FAQ
 description: "Frequently asked questions about Maglane installation, proxy pools, rotating listener ports, health checks, and credential encryption."
 ---
 
-# FAQ
+# Maglane FAQ
 
 ## Where should I start if I have never used a proxy manager?
 

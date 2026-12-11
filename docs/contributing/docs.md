@@ -5,7 +5,8 @@ description: "How to run, verify, and maintain Maglane documentation in the magl
 # Documentation maintenance
 
 Docs live in the `maglane-docs` repository. When documentation accompanies a
-change in another repository, cross-link the pull requests.
+change in another repository, cross-link the pull requests. The general
+[contribution workflow](contributing.md) applies here too.
 
 ## Local docs development
 
@@ -22,8 +23,15 @@ npm run build
 ```
 
 The build rejects broken internal links and anchors. Preview the built site
-with `npm run serve` as well: Mermaid renders in the browser, so a successful
-static build alone does not prove every diagram renders correctly.
+with `npm run preview` as well: Mermaid renders in the browser, so a successful
+static build alone does not prove every diagram renders correctly. (Avoid
+`npm run serve` for this: with `trailingSlash: true` it redirects static files
+such as fonts and the search index to URLs that do not exist. GitHub Pages
+serves them directly, like `npm run preview`.)
+
+When you add or change a diagram, run `npm run measure-diagrams` after the
+build and commit `src/theme/Mermaid/diagramSizes.json`. The diagram component
+reserves each recorded size while Mermaid loads, so the page does not jump.
 
 ## Keep the learning path useful
 

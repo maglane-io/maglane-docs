@@ -30,7 +30,7 @@
   --docs-text: #111111;
   --docs-prose: #262626;
   --docs-text-2: #5c5c5c;
-  --docs-text-3: #7a7a7a;
+  --docs-text-3: #6b6b6b;
   --docs-accent: var(--p-800);
   --docs-accent-bg: var(--p-50);
 
@@ -52,7 +52,7 @@
   --ifm-global-shadow-lw: none;
   --ifm-navbar-shadow: none;
   --ifm-navbar-height: 3.5rem;
-  --doc-sidebar-width: 220px;
+  --doc-sidebar-width: 240px;
 }
 
 [data-theme='dark'] {
@@ -100,9 +100,20 @@ body {
   background: var(--docs-bg);
 }
 
-:is(.navbar, .menu, .pagination-nav, .markdown) :is(a, button):focus-visible {
+:is(a, button, summary, input, [tabindex]:not([tabindex='-1'])):focus-visible {
   outline: 2px solid var(--docs-accent);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 /* ------------------------------------------------------------------ shell */
@@ -192,6 +203,15 @@ body {
   box-shadow: none;
 }
 
+/* Phone drawer rows get full-size touch targets. */
+@media (max-width: 996px) {
+  .navbar-sidebar .menu__link,
+  .navbar-sidebar .menu__list .menu__list .menu__link {
+    min-height: 44px;
+    padding-block: 10px;
+  }
+}
+
 .navbar-sidebar__back {
   border-radius: 6px;
   background: var(--docs-hover);
@@ -199,10 +219,14 @@ body {
   font-size: 14px;
 }
 
-/* Sidebar navigation rows */
+/* Sidebar navigation rows. The sidebar is not collapsible here, so it does
+ * not need the stock clip-path, which would cut off the search results. */
 .theme-doc-sidebar-container {
+  position: relative;
+  z-index: calc(var(--ifm-z-index-fixed) - 1);
   border-right: 1px solid var(--docs-line) !important;
   background: var(--docs-bg);
+  clip-path: none !important;
 }
 
 :is(.theme-doc-sidebar-container, .navbar-sidebar) .menu {
@@ -241,12 +265,24 @@ body {
   color: var(--docs-text);
 }
 
-.menu__list-item-collapsible,
-.menu__list-item-collapsible:hover,
-.menu__list-item-collapsible--active,
-.menu__list-item-collapsible--active:hover {
+/* Infima forces category links transparent with a layered !important, which
+ * an unlayered rule cannot override, so category rows paint their highlight
+ * on the row (the link and its caret) instead. */
+.menu__list-item-collapsible {
   border-radius: 6px;
   background: transparent;
+}
+
+.menu__list-item-collapsible:hover {
+  background: var(--docs-hover);
+}
+
+.menu__list-item-collapsible:has(> .menu__link[aria-current='page']) {
+  background: var(--docs-accent-bg);
+}
+
+.menu__list-item-collapsible > .menu__link[aria-current='page'] {
+  color: var(--docs-accent);
 }
 
 .menu__link--sublist.menu__link--active {
@@ -379,22 +415,69 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* Links in running text are underlined, not only coloured. */
+.markdown a:not(.docs-path):not(.hash-link):not(.card) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.markdown a:not(.docs-path):not(.hash-link):not(.card):hover {
+  text-decoration-color: currentColor;
+}
+
+/* Keep doc pages at a readable line length on wide screens. */
+.theme-doc-markdown,
+.theme-doc-footer,
+.pagination-nav {
+  max-width: 50rem;
+}
+
+/* Hub pages get the same column. Their 75% cap is a layered !important in
+ * docusaurus.theme-classic; an !important in the earlier infima layer wins. */
+@layer docusaurus.infima {
+  [class*='generatedIndexPage'] {
+    max-width: 50rem !important;
+  }
+}
+
 .markdown :not(pre) > code {
   border: 0;
   background: var(--docs-inset);
 }
 
-/* Tables as dashboard panels with sentence-case heads. */
-.markdown table {
-  display: table;
-  width: 100%;
+/* Tables as dashboard panels with sentence-case heads. The panel
+ * (src/theme/MDXComponents) scrolls, so wide tables never widen the page. */
+.docs-table {
+  max-width: 100%;
+  margin-bottom: var(--ifm-spacing-vertical);
+  overflow-x: auto;
   border: 1px solid var(--docs-line);
   border-radius: 8px;
+  background: var(--docs-panel);
+  scrollbar-color: var(--docs-line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.docs-table:focus-visible {
+  outline-offset: -2px;
+}
+
+.markdown .docs-table table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: 0;
   border-collapse: separate;
   border-spacing: 0;
-  overflow: hidden;
-  background: var(--docs-panel);
+  background: transparent;
   font-size: 14px;
+}
+
+/* Keep short cells (names, values, defaults) on one line on small screens. */
+.markdown td code {
+  white-space: nowrap;
 }
 
 .markdown table thead tr,
@@ -432,9 +515,40 @@ body {
   box-shadow: none;
 }
 
-/* Prism paints its theme background inline; dark code sits on the panel. */
-[data-theme='dark'] .theme-code-block :is(pre, [class*='codeBlockContent'], [class*='codeBlockTitle']) {
+/* Prism paints its theme background inline; code sits on the panel. */
+.theme-code-block :is(pre, [class*='codeBlockContent'], [class*='codeBlockTitle']) {
   background-color: var(--docs-panel) !important;
+}
+
+/* The stock Prism comment colours fall below 4.5:1 on the panel. */
+.theme-code-block .token:is(.comment, .prolog, .doctype, .cdata) {
+  color: #5f6b5f !important;
+}
+
+[data-theme='dark'] .theme-code-block .token:is(.comment, .prolog, .doctype, .cdata) {
+  color: #9aa5c9 !important;
+}
+
+/* The light GitHub Prism theme's cyan, blue and pink tokens fall below
+ * 4.5:1 on the panel; these keep its hues at AA contrast. */
+:root:not([data-theme='dark']) .theme-code-block .token:is(.keyword, .atrule, .attr-value, .selector, .important) {
+  color: #0b6e99 !important;
+}
+
+:root:not([data-theme='dark']) .theme-code-block .token:is(.property, .variable, .entity, .url, .constant, .symbol, .builtin, .class-name, .tag) {
+  color: #17716f !important;
+}
+
+:root:not([data-theme='dark']) .theme-code-block .token:is(.string, .char, .regex, .inserted, .attr-name) {
+  color: #b0124f !important;
+}
+
+:root:not([data-theme='dark']) .theme-code-block .token:is(.function, .deleted, .boolean, .number) {
+  color: #b42d3a !important;
+}
+
+:root:not([data-theme='dark']) .theme-code-block .token:is(.operator, .punctuation) {
+  color: #3d3d3d !important;
 }
 
 [class*='codeBlockTitle'] {
@@ -448,6 +562,24 @@ body {
   border-radius: 8px;
   background: var(--docs-panel);
   color: var(--docs-prose);
+}
+
+.theme-admonition-note,
+.theme-admonition-info {
+  border-left: 3px solid var(--ifm-color-info-dark);
+}
+
+.theme-admonition-tip {
+  border-left: 3px solid var(--ifm-color-success-dark);
+}
+
+.theme-admonition-warning,
+.theme-admonition-caution {
+  border-left: 3px solid var(--ifm-color-warning-dark);
+}
+
+.theme-admonition-danger {
+  border-left: 3px solid var(--ifm-color-danger-dark);
 }
 
 .theme-admonition [class*='admonitionHeading'] {
@@ -493,11 +625,24 @@ body {
 
 .markdown details {
   margin: 1.5rem 0;
+  padding: 12px 16px;
+  border: 1px solid var(--docs-line);
+  border-radius: 8px;
+  background: var(--docs-panel);
+}
+
+.markdown details > :last-child {
+  margin-bottom: 0;
 }
 
 .markdown summary {
   cursor: pointer;
+  color: var(--docs-text);
   font-weight: 600;
+}
+
+.markdown details[open] > summary {
+  margin-bottom: 0.75rem;
 }
 
 /* Landing page paths, as dashboard cards. */
@@ -555,6 +700,61 @@ body {
   font-weight: 600;
 }
 
+/* ----------------------------------------------------------------- search */
+
+:root {
+  --search-local-modal-background: var(--docs-panel);
+  --search-local-modal-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+  --search-local-hit-background: var(--docs-bg);
+  --search-local-hit-shadow: inset 0 0 0 1px var(--docs-line);
+  --search-local-hit-color: var(--docs-prose);
+  --search-local-highlight-color: var(--docs-accent);
+  --search-local-hit-active-color: var(--docs-bg);
+  --search-local-muted-color: var(--docs-text-3);
+  --search-local-input-active-border-color: var(--docs-accent);
+}
+
+[data-theme='dark'] {
+  --search-local-modal-shadow: 0 8px 24px rgb(0 0 0 / 60%);
+}
+
+.navbar__search-input {
+  height: 34px;
+  border: 1px solid var(--docs-line);
+  border-radius: 6px;
+  background-color: var(--docs-panel);
+  color: var(--docs-text);
+  font-size: 14px;
+}
+
+/* On phones the focused search box widens over the brand; hide the brand
+ * while it does so the two never overlap. */
+@media (max-width: 576px) {
+  .navbar:has(.navbar__search-input:focus) .navbar__brand {
+    visibility: hidden;
+  }
+}
+
+.navbar__search-input::placeholder {
+  color: var(--docs-text-3);
+}
+
+button[class*='searchClearButton'] {
+  min-width: 28px;
+  min-height: 28px;
+  color: var(--docs-text-2);
+}
+
+[class*='searchHintContainer'] kbd {
+  border: 1px solid var(--docs-line-strong);
+  border-radius: 4px;
+  background: var(--docs-bg);
+  box-shadow: none;
+  color: var(--docs-text-2);
+  font-family: var(--ifm-font-family-base);
+  font-size: 11px;
+}
+
 /* ----------------------------------------------------------------- footer */
 
 .footer,
@@ -576,4 +776,128 @@ body {
 .footer__copyright {
   color: var(--docs-text-3);
   font-size: 13px;
+}
+
+/* ------------------------------------------------------------------ tabs */
+
+.tabs {
+  border-bottom: 1px solid var(--docs-line);
+}
+
+.tabs__item {
+  padding: 8px 12px;
+  border-radius: 6px 6px 0 0;
+  color: var(--docs-text-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tabs__item:hover {
+  background: var(--docs-hover);
+}
+
+.tabs__item--active {
+  border-bottom-color: var(--docs-accent);
+  color: var(--docs-text);
+}
+
+/* --------------------------------------------------- category hub pages */
+
+/* Generated category pages use the doc page's heading size and the landing
+ * page's cards. */
+[class*='generatedIndexPage'] h1 {
+  --ifm-h1-font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.theme-doc-card-container {
+  height: 100%;
+  border: 1px solid var(--docs-line);
+  border-radius: 8px;
+  background: var(--docs-panel);
+  box-shadow: none;
+}
+
+/* Infima's padding--lg is a layered !important, so the card padding has to
+ * join that layer to replace it. */
+@layer docusaurus.infima {
+  .theme-doc-card-container.padding--lg {
+    padding: 18px 20px !important;
+  }
+}
+
+.theme-doc-card-container:hover {
+  border-color: var(--docs-line-strong);
+  box-shadow: none;
+}
+
+.theme-doc-card-heading {
+  margin-bottom: 0.4rem;
+  color: var(--docs-text);
+  font-size: 16px;
+}
+
+.theme-doc-card-heading .theme-doc-card-title {
+  font-size: inherit;
+}
+
+.theme-doc-card-icon {
+  display: none;
+}
+
+.theme-doc-card-description.text--truncate {
+  color: var(--docs-text-2);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: normal;
+}
+
+/* -------------------------------------------------------- search page */
+
+[class*='searchResultItem_'] {
+  border-bottom-color: var(--docs-line) !important;
+}
+
+[class*='searchResultItem_'] mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--docs-accent-bg);
+  color: var(--docs-accent);
+}
+
+/* The sidebar search opens its results to the right (searchBarPosition:
+ * 'left'); the top bar's search sits on the right, so its results open to
+ * the left. */
+@media (min-width: 997px) {
+  html .navbar .navbar__search [class*='dropdownMenu'] {
+    right: 0 !important;
+    left: auto !important;
+  }
+}
+
+/* Phone top bar buttons get full-size touch targets. */
+@media (max-width: 996px) {
+  .navbar__toggle,
+  .navbar-sidebar__close {
+    display: inline-flex;
+    min-width: 40px;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Text for screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
