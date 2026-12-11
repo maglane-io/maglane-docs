@@ -272,20 +272,28 @@ Point a crawler at the same listener address. The
 The demo is for trying Maglane only. Nothing carries over to a normal install.
 Remove its containers, volumes and network.
 
-If you used the installer, run this from the `maglane-demo` folder, then
-delete the folder:
+<Tabs groupId="demo-method" queryString>
+<TabItem value="installer" label="Installer (maglane-demo folder)" default>
+
+Run this from the `maglane-demo` folder. It also deletes the folder:
 
 ```bash
 docker compose --env-file .env -p maglane-demo -f docker-compose.yml -f docker-compose.demo.yml down -v
 cd .. && rm -rf maglane-demo
 ```
 
-From a clone, run this from the repository root and delete `.env.demo`:
+</TabItem>
+<TabItem value="clone" label="Clone (repository root)">
+
+Run this from the repository root. It also deletes `.env.demo`:
 
 ```bash
 docker compose --env-file .env.demo -p maglane-demo -f docker-compose.yml -f docker-compose.demo.yml down -v
 rm .env.demo
 ```
+
+</TabItem>
+</Tabs>
 
 This removes only resources of the `maglane-demo` project. Then follow the
 [quick start](quick-start.md) to install Maglane and import your own provider

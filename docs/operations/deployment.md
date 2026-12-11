@@ -1,10 +1,9 @@
 ---
 sidebar_label: Deployment
-title: "Deploy Maglane in production"
 description: Deploy Maglane with explicit network boundaries, production settings, migrations, persistent volumes, and graceful shutdown.
 ---
 
-# Deployment
+# Deploy Maglane in production
 
 The distribution repository supplies a Docker Compose stack with a frontend,
 backend, PostgreSQL, and Redis. Start with [Installation](../getting-started/installation.md)

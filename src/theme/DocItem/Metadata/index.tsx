@@ -7,7 +7,7 @@ import {useDoc} from '@docusaurus/plugin-content-docs/client';
 import {absoluteUrl} from '@site/src/utils/absoluteUrl';
 
 // The stock page metadata, plus og:type article and a TechArticle description
-// of the page for search engines.
+// of the page for search engines. The docs home also describes the site.
 export default function DocItemMetadata(): ReactNode {
   const {metadata, frontMatter, assets} = useDoc();
   const {siteConfig} = useDocusaurusContext();
@@ -36,6 +36,15 @@ export default function DocItemMetadata(): ReactNode {
       url: 'https://maglane.io/',
     },
   };
+  const website = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Maglane Docs',
+    url: homeUrl,
+    inLanguage: 'en',
+    description: siteConfig.tagline,
+    publisher: {'@type': 'Organization', name: 'Maglane', url: 'https://maglane.io/'},
+  };
   return (
     <>
       <PageMetadata
@@ -47,6 +56,9 @@ export default function DocItemMetadata(): ReactNode {
       <Head>
         <meta property="og:type" content="article" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+        {pageUrl === homeUrl && (
+          <script type="application/ld+json">{JSON.stringify(website)}</script>
+        )}
       </Head>
     </>
   );

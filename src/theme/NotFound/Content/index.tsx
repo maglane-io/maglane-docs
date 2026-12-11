@@ -1,9 +1,9 @@
 import React, {type ReactNode} from 'react';
 import clsx from 'clsx';
 import Head from '@docusaurus/Head';
+import {PageMetadata} from '@docusaurus/theme-common';
 import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
-import SearchBar from '@theme/SearchBar';
 import type {Props} from '@theme/NotFound/Content';
 
 const destinations = [
@@ -19,20 +19,17 @@ const destinations = [
 export default function NotFoundContent({className}: Props): ReactNode {
   return (
     <main className={clsx('container margin-vert--xl', className)}>
+      <PageMetadata title="Page not found" />
       <Head>
-        <title>Page not found | Maglane Docs</title>
         <meta name="robots" content="noindex, follow" />
       </Head>
       <div className="row">
         <div className="col col--8 col--offset-2 markdown">
           <Heading as="h1">Page not found</Heading>
           <p>
-            This page does not exist or has moved. Search the docs, or try one of
-            these pages:
+            This page does not exist or has moved. Use the search box at the top
+            of the page, or try one of these pages:
           </p>
-          <div className="docs-not-found-search">
-            <SearchBar />
-          </div>
           <div className="docs-paths">
             {destinations.map((item) => (
               <Link key={item.to} className="docs-path" to={item.to}>

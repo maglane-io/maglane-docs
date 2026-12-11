@@ -14,7 +14,7 @@
 
 /* Hold space while Mermaid loads, so the text below moves less. */
 .viewport:empty {
-  min-height: 18rem;
+  min-height: 10rem;
 }
 
 .viewport:focus-visible {
@@ -31,7 +31,7 @@
   display: block;
   width: 100%;
   height: auto;
-  min-width: min(var(--diagram-width, 0px), 32rem);
+  min-width: min(var(--diagram-width, 0px), 44rem);
   margin: 0 auto;
 }
 
@@ -99,4 +99,13 @@
 .expanded :global(svg) {
   max-width: calc(var(--diagram-width, 40rem) * 1.5) !important;
   min-width: min(calc(var(--diagram-width, 0px) * 1.5), 40rem);
+}
+
+/* Takes the diagram's recorded size; see DiagramPlaceholder. */
+.placeholder {
+  visibility: hidden;
+}
+
+.viewport:has(:global(.docusaurus-mermaid-container)) .placeholder {
+  display: none;
 }

@@ -1,10 +1,9 @@
 ---
 sidebar_label: Installation
-title: "Install Maglane with Docker Compose"
 description: "Choose an installation method, configure secrets and persistence, and start the bundled Docker stack."
 ---
 
-# Installation
+# Install Maglane with Docker Compose
 
 Use the [quick start](quick-start.md) for the shortest path to a local instance.
 This page explains what it installs, where data lives, and which values you
@@ -44,12 +43,18 @@ container means that container, not your host computer.
 
 ## Required secrets/config
 
-Replace the example `PROXY_ENCRYPTION_KEY` before migration or startup. Keep
-the exact value stable. It encrypts managed proxy credentials in PostgreSQL,
+:::warning[Keep `PROXY_ENCRYPTION_KEY` stable]
+
+Replace the example value before migration or startup, then never change it.
+Changing it is not a routine password rotation: it makes stored proxy
+credentials and other protected values unreadable.
+
+:::
+
+`PROXY_ENCRYPTION_KEY` encrypts managed proxy credentials in PostgreSQL,
 keys credential-sensitive route fingerprints, and protects queue credentials
 when queue encryption is enabled. It also protects stored alert destination
-secrets. Changing it is not a routine password rotation and makes older
-protected values unreadable.
+secrets.
 
 For manual installation, replace the example database password too. Installer
 scripts generate strong database credentials. Set matching `DB_USERNAME`,

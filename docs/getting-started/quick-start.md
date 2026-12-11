@@ -1,13 +1,12 @@
 ---
 sidebar_label: Quick start
-title: "Quick start: run Maglane with Docker Compose"
 description: "Start a local Maglane instance with Docker Compose, open the web dashboard, create your first account, and verify readiness."
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Quick start
+# Quick start: run Maglane with Docker Compose
 
 This guide starts a local Maglane installation. You will finish with the web
 dashboard, a first account, and a readiness check. You do not need a source
@@ -40,7 +39,7 @@ want a new `maglane` folder. The installer asks for `PROXY_ENCRYPTION_KEY`,
 generates database/JWT secrets, downloads the Compose files, runs migrations,
 and starts the containers.
 
-:::warning Save your encryption key
+:::warning[Save your encryption key]
 
 Store `PROXY_ENCRYPTION_KEY` somewhere safe and keep it the same across
 updates. It protects saved proxy credentials and route identity. If you lose

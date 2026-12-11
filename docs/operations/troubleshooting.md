@@ -1,4 +1,6 @@
 ---
+sidebar_label: Troubleshooting
+title: "Troubleshoot Maglane setup and runtime"
 description: Diagnose startup, authentication, workspace, checker, scraping, listener, email, and build failures with concrete next steps.
 ---
 

@@ -1,5 +1,6 @@
 ---
-title: Glossary
+sidebar_label: Glossary
+title: "Proxy and Maglane glossary"
 description: Plain-language definitions of Maglane domain terms and the backend concepts used throughout the documentation.
 ---
 

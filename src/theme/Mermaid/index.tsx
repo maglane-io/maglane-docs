@@ -6,6 +6,8 @@ import {loadMermaid} from '@docusaurus/theme-mermaid/lib/client/loadMermaid.js';
 import type {MermaidConfig, RenderResult} from 'mermaid';
 import type {Props} from '@theme/Mermaid';
 import {diagramThemeConfig} from './diagramTheme';
+import {diagramKey} from './diagramKey';
+import diagramSizes from './diagramSizes.json';
 import styles from './styles.module.css';
 
 let renderCount = 0;
@@ -139,12 +141,23 @@ function useNearViewport(element: React.RefObject<HTMLElement | null>): boolean 
           setNear(true);
         }
       },
-      {rootMargin: '800px 0px'},
+      {rootMargin: '200px 0px'},
     );
     observer.observe(target);
     return () => observer.disconnect();
   }, [element, near]);
   return near;
+}
+
+// Holds the diagram's recorded size (scripts/measure-diagrams.mjs) until
+// Mermaid draws it. It is an empty SVG with the same viewBox, so the viewport's
+// SVG sizing rules give it exactly the height the diagram will take.
+function DiagramPlaceholder({size}: {size: [number, number]}): ReactNode {
+  const [width, height] = size;
+  return (
+    <svg className={styles.placeholder} viewBox={`0 0 ${width} ${height}`} aria-hidden="true"
+      style={{maxWidth: `${width}px`, ['--diagram-width' as string]: `${width}px`}} />
+  );
 }
 
 // Every docs diagram declares an accTitle; it names the figure and its dialog.
@@ -162,7 +175,27 @@ export default function ExpandableMermaid(props: Props): ReactNode {
   const expandedViewport = useRef<HTMLDivElement>(null);
   const near = useNearViewport(figure);
   const title = diagramTitle(props.value);
+  const key = diagramKey(props.value);
+  const size = (diagramSizes as Record<string, number[]>)[key] as [number, number] | undefined;
+  const [drawn, setDrawn] = useState(false);
   useDiagramWidth(viewport, near, setOverflows);
+
+  // Drop the placeholder once Mermaid's SVG is in the viewport.
+  useEffect(() => {
+    const root = viewport.current;
+    if (!near || drawn || !root) {
+      return undefined;
+    }
+    const check = () => {
+      if (root.querySelector('.docusaurus-mermaid-container svg')) {
+        setDrawn(true);
+      }
+    };
+    check();
+    const observer = new MutationObserver(check);
+    observer.observe(root, {childList: true, subtree: true});
+    return () => observer.disconnect();
+  }, [near, drawn]);
   useDiagramWidth(expandedViewport, expanded);
 
   useEffect(() => {
@@ -172,13 +205,15 @@ export default function ExpandableMermaid(props: Props): ReactNode {
   }, [expanded]);
 
   return (
-    <figure ref={figure} className={styles.figure}>
-      <div ref={viewport} className={styles.viewport} role="group" aria-label={title}
+    <figure ref={figure} className={styles.figure} data-diagram-key={key}>
+      <div ref={viewport} className={styles.viewport} role="group"
+        aria-label={overflows ? `${title}, scrolls sideways` : title}
         {...(overflows && {tabIndex: 0})}>
+        {!drawn && size && <DiagramPlaceholder size={size} />}
         {near && <Mermaid {...props} />}
       </div>
       <figcaption className={styles.caption}>
-        <span>{overflows ? 'Scroll sideways to see the whole diagram, or open a larger view.' : title}</span>
+        <span>{title}</span>
         <button type="button" className={styles.action}
           aria-haspopup="dialog" aria-label={`Expand diagram: ${title}`} onClick={() => setExpanded(true)}>
           Expand diagram

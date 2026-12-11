@@ -20,7 +20,7 @@ settings, and control where backend traffic can go. The
 | Authorized API responses and exports | Returned when the request needs them. | Can be returned to an authorized workspace user. | HTTPS, suitable workspace roles, protected client logs and exported files. |
 | Backup bundle | Contains the captured service data and configuration. | Redis and configuration can contain readable secrets. | Encryption, restricted access, and a tested key recovery process. |
 
-:::warning Redis holds readable proxy credentials
+:::warning[Redis holds readable proxy credentials]
 
 By default the Redis queue stores proxy usernames and passwords in plaintext.
 Never expose Redis to the internet: keep it on a private network with

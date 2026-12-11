@@ -1,4 +1,6 @@
 ---
+sidebar_label: Backup and recovery
+title: "Back up and restore Maglane"
 description: Make and rehearse a coordinated PostgreSQL, Redis, configuration, and key backup using the bundled Compose services.
 ---
 
@@ -29,8 +31,13 @@ Proxy hosts remain queryable. Redis queue credentials are plaintext by default.
 Encrypt exported backups and snapshots, restrict who can read them, and keep
 recovery keys available independently of the failed machine.
 
-The examples below create private local files; they do not encrypt the bundle.
-Apply your backup system's encryption before copying it off the host.
+:::warning[The examples do not encrypt the bundle]
+
+The examples below create private local files that can contain readable proxy
+credentials and keys. Apply your backup system's encryption before copying the
+bundle off the host.
+
+:::
 
 ```mermaid
 flowchart LR

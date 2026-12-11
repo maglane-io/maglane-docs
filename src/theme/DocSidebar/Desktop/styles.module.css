@@ -108,21 +108,8 @@
 /* Desktop only; phones use the top bar and its drawer. */
 @media (max-width: 996px) {
   .brand,
-  .search {
-  flex: 0 0 auto;
-  padding: 10px 10px 2px;
-}
-
-.search :global(.navbar__search) {
-  width: 100%;
-  margin: 0;
-}
-
-.search :global(.navbar__search-input) {
-  width: 100%;
-}
-
-.foot {
+  .search,
+  .foot {
     display: none;
   }
 }

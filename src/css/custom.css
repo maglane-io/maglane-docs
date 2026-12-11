@@ -415,9 +415,9 @@ body {
   text-decoration-color: currentColor;
 }
 
-/* Keep the home page and pages without a table of contents at a readable
- * line length. */
-.docs-doc-id-intro .markdown {
+/* Keep pages without a table of contents, such as the home page, at a
+ * readable line length. (DocItem only adds docItemCol when it shows a TOC.) */
+main .row > .col:not([class*='docItemCol']) > [class*='docItemContainer'] {
   max-width: 54rem;
 }
 
@@ -743,17 +743,6 @@ body {
   font-size: 13px;
 }
 
-/* ---------------------------------------------------------------- 404 */
-
-.docs-not-found-search .navbar__search {
-  width: min(100%, 24rem);
-  margin: 1rem 0 0;
-}
-
-.docs-not-found-search .navbar__search-input {
-  width: 100%;
-}
-
 /* ------------------------------------------------------------------ tabs */
 
 .tabs {
@@ -779,4 +768,86 @@ body {
 
 .tabs-container > .margin-top--md {
   margin-top: 0.75rem !important;
+}
+
+/* --------------------------------------------------- category hub pages */
+
+/* Generated category pages use the doc page's heading size and the landing
+ * page's cards. */
+[class*='generatedIndexPage'] h1 {
+  --ifm-h1-font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.theme-doc-card-container {
+  height: 100%;
+  border: 1px solid var(--docs-line);
+  border-radius: 8px;
+  background: var(--docs-panel);
+  box-shadow: none;
+}
+
+.theme-doc-card-container:hover {
+  border-color: var(--docs-line-strong);
+  box-shadow: none;
+}
+
+.theme-doc-card-heading {
+  margin-bottom: 0.4rem;
+  color: var(--docs-text);
+  font-size: 16px;
+}
+
+.theme-doc-card-icon {
+  display: none;
+}
+
+.theme-doc-card-description.text--truncate {
+  color: var(--docs-text-2);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: normal;
+}
+
+/* -------------------------------------------------------- search page */
+
+[class*='searchResultItem_'] {
+  border-bottom-color: var(--docs-line) !important;
+}
+
+[class*='searchResultItem_'] mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--docs-accent-bg);
+  color: var(--docs-accent);
+}
+
+/* The sidebar search opens its results to the right (searchBarPosition:
+ * 'left'); the top bar's search sits on the right, so its results open to
+ * the left. */
+@media (min-width: 997px) {
+  html .navbar .navbar__search [class*='dropdownMenu'] {
+    right: 0 !important;
+    left: auto !important;
+  }
+}
+
+/* Phone top bar buttons get full-size touch targets. */
+@media (max-width: 996px) {
+  .navbar__toggle,
+  .navbar-sidebar__close {
+    display: inline-flex;
+    min-width: 40px;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Active category links keep the current-page highlight. */
+.menu__list-item-collapsible .menu__link[aria-current='page'] {
+  background: var(--docs-accent-bg) !important;
+  color: var(--docs-accent);
 }

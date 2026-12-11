@@ -92,7 +92,7 @@ const config: Config = {
       // crawler or third-party service.
       '@easyops-cn/docusaurus-search-local',
       {
-        hashed: true,
+        hashed: 'filename',
         indexBlog: false,
         docsRouteBasePath: '/',
         highlightSearchTermsOnTargetPage: false,
@@ -152,6 +152,8 @@ const config: Config = {
       // 404 page can still add noindex.
       {name: 'robots', content: 'max-image-preview:large'},
       {property: 'og:site_name', content: 'Maglane'},
+      // Doc pages replace this with article (src/theme/DocItem/Metadata).
+      {property: 'og:type', content: 'website'},
       {property: 'og:image:type', content: 'image/jpeg'},
       {property: 'og:image:width', content: '1200'},
       {property: 'og:image:height', content: '630'},
@@ -200,15 +202,20 @@ const config: Config = {
         srcDark: 'img/maglane-logo-dark.svg',
       },
       items: [
+        // These never show as active: the sidebar already marks the current
+        // section, and the search index would otherwise list the section
+        // twice in each result's path ("Backend internals › Backend internals").
         {
           to: '/learn/',
           label: 'Learn Maglane',
           position: 'left',
+          activeBaseRegex: '^$',
         },
         {
           to: '/backend/',
           label: 'Backend internals',
           position: 'left',
+          activeBaseRegex: '^$',
         },
         {
           // Same site as the docs: open in this tab, without the external-link icon.

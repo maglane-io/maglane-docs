@@ -4,6 +4,9 @@ title: "Update Maglane"
 description: Update Maglane with the same Compose project, explicit migrations, verification, and a recoverable rollback plan.
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Updating
 
 An update replaces the application images and may change the database schema.
@@ -67,16 +70,11 @@ command from the directory containing your installation. The helper looks for
 `maglane/` first, then `magpie/`. For a custom installation path, set
 `MAGLANE_INSTALL_DIR` to that path before running the command.
 
-### macOS and Linux
+<Tabs groupId="os" queryString>
+<TabItem value="unix" label="macOS/Linux" default>
 
 ```bash
 curl -fsSL https://maglane.io/update.sh | bash
-```
-
-### Windows PowerShell
-
-```powershell
-irm https://maglane.io/update.ps1 | iex
 ```
 
 For a Git checkout of the distribution repository, use its wrapper:
@@ -85,20 +83,30 @@ For a Git checkout of the distribution repository, use its wrapper:
 ./scripts/update-stack.sh
 ```
 
-On Windows CMD:
+</TabItem>
+<TabItem value="windows" label="Windows (PowerShell)">
+
+```powershell
+irm https://maglane.io/update.ps1 | iex
+```
+
+For a Git checkout of the distribution repository, use its wrapper from
+Windows CMD:
 
 ```batch
 scripts\update-stack.bat
 ```
 
+</TabItem>
+</Tabs>
+
 The bundled helpers stop the backend, run the new image's migration, and restart
 only after it succeeds. Read the output before leaving the maintenance window.
 
-:::danger
+:::danger[Do not start an old backend after a failed migration]
 
-Do not start an old backend to work around a migration failure. Keep the
-backends stopped, inspect the error, and restore the matching backup if you
-need to roll back.
+Keep the backends stopped, inspect the error, and restore the matching backup
+if you need to roll back.
 
 :::
 

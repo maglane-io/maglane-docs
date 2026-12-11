@@ -18,6 +18,10 @@ export default function DocBreadcrumbsStructuredData({breadcrumbs}: Props): Reac
       .map((crumb) => ({name: crumb.label, url: absoluteUrl(siteConfig.url, crumb.href!)}))
       .filter((crumb) => crumb.url !== homeUrl),
   ];
+  // A breadcrumb trail needs at least two entries; the docs home has one.
+  if (crumbs.length < 2) {
+    return null;
+  }
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

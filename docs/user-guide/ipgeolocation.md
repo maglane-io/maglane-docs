@@ -1,6 +1,6 @@
 ---
 sidebar_label: IPGeolocation.io
-title: "IPGeolocation.io plugin: IP location and network type"
+title: "IPGeolocation.io plugin: IP location data"
 description: Configure cached IP location, network classification, and optional security intelligence.
 ---
 

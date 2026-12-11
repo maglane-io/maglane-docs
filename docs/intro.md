@@ -9,7 +9,7 @@ description: "Documentation for Maglane, the self-hosted proxy manager: import a
 
 import Link from '@docusaurus/Link';
 
-# Understand your proxy pool
+# Understand your proxy pool with Maglane
 
 Maglane is a self-hosted proxy manager. You give it proxy addresses or webpages
 that list them. It checks those proxies repeatedly, records the results, and
@@ -30,10 +30,10 @@ manage the same workspace resources.
     <p>A guided afternoon for a first-time user. Learn the terms, import a route, read a check, and connect through a rotator.</p>
     <span className="docs-path__action">Follow the learning path →</span>
   </Link>
-  <Link className="docs-path" to="/backend/">
-    <h2>Inside the backend</h2>
-    <p>Follow a route through the Go process, Redis scheduling, workspace checks, PostgreSQL results, and upstream selection.</p>
-    <span className="docs-path__action">Explore the backend →</span>
+  <Link className="docs-path" to="/getting-started/quick-start/">
+    <h2>Install Maglane</h2>
+    <p>Run the installer, open the dashboard, create your first account, and check that every service is ready.</p>
+    <span className="docs-path__action">Open the quick start →</span>
   </Link>
 </div>
 
@@ -52,6 +52,7 @@ manage the same workspace resources.
 | Understand the implementation | [Backend internals](backend/index.md) and [architecture](reference/architecture.md) |
 | Look up a term | [Glossary](learn/glossary.md) |
 | Get a quick answer | [FAQ](faq.md) |
+| Add location, reputation, or source discovery | [Plugins](/plugins/) |
 | Look up a field or endpoint | [Configuration](reference/configuration.md), [environment variables](reference/environment-variables.md), or [REST API](api/rest-overview.md) |
 | Run a server for other people | [Deployment](operations/deployment.md), [security](operations/security.md), and [backups](operations/backup-and-recovery.md) |
 

@@ -1,4 +1,6 @@
 ---
+sidebar_label: Architecture
+title: "Maglane architecture reference"
 description: "System architecture reference for Maglane covering the Go API server, rotating proxy listeners, background workers, Angular UI, PostgreSQL, and Redis."
 ---
 

@@ -1,4 +1,6 @@
 ---
+sidebar_label: Workspaces
+title: "Maglane workspaces, members, and roles"
 description: Share a workspace, choose member roles, manage invitations, and understand active-route capacity with worked examples.
 ---
 
