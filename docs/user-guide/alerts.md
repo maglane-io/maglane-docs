@@ -1,4 +1,6 @@
 ---
+sidebar_label: Alerts
+title: "Proxy health alerts"
 description: Create a first alert, choose a measurement and scope, understand incident timing, and diagnose delivery failures.
 ---
 

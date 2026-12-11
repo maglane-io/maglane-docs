@@ -1,9 +1,10 @@
+/* Diagrams as dashboard panels, in the console skin's tokens (custom.css). */
 .figure {
   margin: 1.5rem 0;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 0.75rem;
+  border: 1px solid var(--docs-line);
+  border-radius: 8px;
   overflow: hidden;
-  background: var(--ifm-background-surface-color);
+  background: var(--docs-panel);
 }
 
 .viewport {
@@ -11,8 +12,13 @@
   overflow: auto;
 }
 
+/* Hold space while Mermaid loads, so the text below moves less. */
+.viewport:empty {
+  min-height: 18rem;
+}
+
 .viewport:focus-visible {
-  outline: 2px solid var(--ifm-color-primary);
+  outline: 2px solid var(--docs-accent);
   outline-offset: -3px;
 }
 
@@ -35,10 +41,26 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  border-top: 1px solid var(--ifm-color-emphasis-300);
-  font-size: 0.8rem;
-  color: var(--ifm-color-emphasis-700);
+  padding: 0.6rem 0.75rem 0.6rem 1rem;
+  border-top: 1px solid var(--docs-line);
+  color: var(--docs-text-2);
+  font-size: 13px;
+}
+
+.action {
+  padding: 5px 10px;
+  border: 1px solid var(--docs-line-strong);
+  border-radius: 6px;
+  background: var(--docs-bg);
+  color: var(--docs-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.action:hover {
+  background: var(--docs-hover);
 }
 
 .dialog {
@@ -46,10 +68,10 @@
   max-width: 96vw;
   max-height: 92vh;
   padding: 0;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 0.75rem;
-  background: var(--ifm-background-surface-color);
-  color: var(--ifm-font-color-base);
+  border: 1px solid var(--docs-line);
+  border-radius: 8px;
+  background: var(--docs-panel);
+  color: var(--docs-prose);
 }
 
 .dialog::backdrop {
@@ -64,14 +86,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem;
-  background: var(--ifm-background-surface-color);
-  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  padding: 0.75rem 1rem;
+  background: var(--docs-panel);
+  border-bottom: 1px solid var(--docs-line);
 }
 
 .dialogHeader h2 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 16px;
 }
 
 .expanded :global(svg) {

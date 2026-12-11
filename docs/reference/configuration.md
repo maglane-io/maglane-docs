@@ -1,4 +1,6 @@
 ---
+sidebar_label: Configuration
+title: "Configuration reference (settings.json)"
 description: "Reference for Maglane instance configuration in data/settings.json, including protocols, checker, scraper, blacklists, and plugins."
 ---
 

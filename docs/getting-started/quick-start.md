@@ -1,6 +1,11 @@
 ---
+sidebar_label: Quick start
+title: "Quick start: run Maglane with Docker Compose"
 description: "Start a local Maglane instance with Docker Compose, open the web dashboard, create your first account, and verify readiness."
 ---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 # Quick start
 
@@ -33,20 +38,32 @@ connect to the Docker daemon, start Docker before continuing.
 Run the command for your operating system from the parent directory where you
 want a new `maglane` folder. The installer asks for `PROXY_ENCRYPTION_KEY`,
 generates database/JWT secrets, downloads the Compose files, runs migrations,
-and starts the containers. Save the encryption key somewhere safe and keep it
-stable across updates. It protects saved credentials and route identity.
+and starts the containers.
 
-### macOS/Linux
+:::warning Save your encryption key
+
+Store `PROXY_ENCRYPTION_KEY` somewhere safe and keep it the same across
+updates. It protects saved proxy credentials and route identity. If you lose
+it, Maglane cannot decrypt the proxy credentials it already stored.
+
+:::
+
+<Tabs groupId="os" queryString>
+<TabItem value="unix" label="macOS/Linux" default>
 
 ```bash
 curl -fsSL https://maglane.io/install.sh | bash
 ```
 
-### Windows (PowerShell)
+</TabItem>
+<TabItem value="windows" label="Windows (PowerShell)">
 
 ```powershell
 irm https://maglane.io/install.ps1 | iex
 ```
+
+</TabItem>
+</Tabs>
 
 Both scripts are published from
 [`scripts/`](https://github.com/maglane-io/maglane/tree/master/scripts) in

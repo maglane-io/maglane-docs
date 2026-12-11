@@ -114,3 +114,11 @@ See the backend decision record
 `docs/adr/0005-make-workspaces-the-ownership-and-capacity-boundary.md` for the
 ownership trade-offs and `docs/adr/0006-use-account-bound-workspace-invitations.md`
 for the invitation model.
+
+## Related reference
+
+- [Data storage](data-storage.md): what PostgreSQL and Redis hold, and which
+  records are authoritative.
+- [Runtime jobs](runtime-jobs.md): the background routines inside the process.
+- [Backend internals](../backend/index.md): a guided walk through the same
+  components, with code links.

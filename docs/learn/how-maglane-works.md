@@ -9,7 +9,7 @@ A proxy forwards network traffic for another program. Instead of opening a
 connection directly to a website, your program connects to the proxy and asks
 it to reach the website. The website normally sees the proxy's outgoing address.
 Its access rules and the proxy's behavior still determine whether the request
-succeeds.
+succeeds. The [glossary](glossary.md) defines each term these docs use.
 
 ```mermaid
 flowchart LR

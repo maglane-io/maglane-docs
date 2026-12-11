@@ -5,7 +5,8 @@ description: "How to run, verify, and maintain Maglane documentation in the magl
 # Documentation maintenance
 
 Docs live in the `maglane-docs` repository. When documentation accompanies a
-change in another repository, cross-link the pull requests.
+change in another repository, cross-link the pull requests. The general
+[contribution workflow](contributing.md) applies here too.
 
 ## Local docs development
 

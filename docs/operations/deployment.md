@@ -1,4 +1,6 @@
 ---
+sidebar_label: Deployment
+title: "Deploy Maglane in production"
 description: Deploy Maglane with explicit network boundaries, production settings, migrations, persistent volumes, and graceful shutdown.
 ---
 
@@ -57,7 +59,7 @@ published ports in a Compose overlay.
 Keep the full ordered Compose selection consistent. On macOS/Linux, a production
 installation can persist it in `.env`:
 
-```dotenv
+```ini
 COMPOSE_FILE=docker-compose.yml:docker-compose.production.yml
 COMPOSE_PROJECT_NAME=maglane-production
 MAGLANE_ENV=production

@@ -1,4 +1,6 @@
 ---
+sidebar_label: Environment variables
+title: "Environment variables reference"
 description: Apply environment settings correctly and compare backend defaults, Compose overrides, units, and advanced worker controls.
 ---
 

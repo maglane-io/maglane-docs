@@ -1,7 +1,10 @@
 ---
 title: Try the local demo
-description: "Start a self-contained Maglane demo with two local upstream proxies, send requests through one rotating listener, and watch fresh requests fail over when an upstream stops."
+description: "Run a self-contained Maglane demo with two local upstream proxies, send requests through one rotating listener, and watch them fail over."
 ---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 # Try the local demo
 
@@ -73,17 +76,22 @@ The installer generates throwaway secrets, starts the demo and prints the
 dashboard login and the listener credentials. The first start takes a minute
 or two.
 
-### macOS/Linux
+<Tabs groupId="os" queryString>
+<TabItem value="unix" label="macOS/Linux" default>
 
 ```bash
 curl -fsSL https://maglane.io/install.sh | bash -s -- --demo
 ```
 
-### Windows (PowerShell)
+</TabItem>
+<TabItem value="windows" label="Windows (PowerShell)">
 
 ```powershell
 & ([scriptblock]::Create((irm https://maglane.io/install.ps1))) -Demo
 ```
+
+</TabItem>
+</Tabs>
 
 When setup finishes, the output ends like this (your passwords differ):
 
@@ -191,12 +199,22 @@ results, and the listener under **Rotating proxies**.
 
 Stop one upstream:
 
+<Tabs groupId="demo-method" queryString>
+<TabItem value="installer" label="Installer (maglane-demo folder)" default>
+
 ```bash
-# Installer: from the maglane-demo folder
 docker compose --env-file .env -p maglane-demo -f docker-compose.yml -f docker-compose.demo.yml stop demo-upstream-a
-# Clone: from the repository root
+```
+
+</TabItem>
+<TabItem value="clone" label="Clone (repository root)">
+
+```bash
 docker compose --env-file .env.demo -p maglane-demo -f docker-compose.yml -f docker-compose.demo.yml stop demo-upstream-a
 ```
+
+</TabItem>
+</Tabs>
 
 Repeat the requests from step 2 every few seconds. Maglane checks the demo
 upstreams once a minute. Until the next check marks `demo-upstream-a`
@@ -212,12 +230,22 @@ Served through: demo-upstream-b
 Start the upstream again. After its next passing check, requests alternate
 between both upstreams again:
 
+<Tabs groupId="demo-method" queryString>
+<TabItem value="installer" label="Installer (maglane-demo folder)" default>
+
 ```bash
-# Installer: from the maglane-demo folder
 docker compose --env-file .env -p maglane-demo -f docker-compose.yml -f docker-compose.demo.yml start demo-upstream-a
-# Clone: from the repository root
+```
+
+</TabItem>
+<TabItem value="clone" label="Clone (repository root)">
+
+```bash
 docker compose --env-file .env.demo -p maglane-demo -f docker-compose.yml -f docker-compose.demo.yml start demo-upstream-a
 ```
+
+</TabItem>
+</Tabs>
 
 ## 4. Established tunnels keep their upstream
 

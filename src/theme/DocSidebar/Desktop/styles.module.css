@@ -42,9 +42,22 @@
 }
 
 .brandSuffix {
-  margin-left: -4px;
   color: var(--docs-text-3);
   font-weight: 500;
+}
+
+.search {
+  flex: 0 0 auto;
+  padding: 10px 10px 2px;
+}
+
+.search :global(.navbar__search) {
+  width: 100%;
+  margin: 0;
+}
+
+.search :global(.navbar__search-input) {
+  width: 100%;
 }
 
 .foot {
@@ -66,10 +79,10 @@
 }
 
 .footLink {
-  padding: 6px 10px;
+  padding: 6px 8px;
   border-radius: 6px;
   color: var(--docs-text-2);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   text-decoration: none;
 }
@@ -95,7 +108,21 @@
 /* Desktop only; phones use the top bar and its drawer. */
 @media (max-width: 996px) {
   .brand,
-  .foot {
+  .search {
+  flex: 0 0 auto;
+  padding: 10px 10px 2px;
+}
+
+.search :global(.navbar__search) {
+  width: 100%;
+  margin: 0;
+}
+
+.search :global(.navbar__search-input) {
+  width: 100%;
+}
+
+.foot {
     display: none;
   }
 }

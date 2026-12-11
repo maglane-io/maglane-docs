@@ -1,6 +1,7 @@
 ---
-title: SearXNG
-description: Discover new scrape sources automatically with a self-hosted SearXNG instance.
+sidebar_label: SearXNG
+title: "SearXNG plugin: discover proxy sources"
+description: Discover new proxy scrape sources automatically by connecting Maglane to a self-hosted SearXNG metasearch instance.
 ---
 
 # SearXNG

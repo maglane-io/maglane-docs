@@ -2,7 +2,7 @@
 description: "REST API reference for Maglane admin settings, system health, observability endpoints, and website blacklist validation."
 ---
 
-# REST: Admin, System, and Observability
+# REST: admin, system, and observability
 
 ## `POST /api/saveSettings` (admin)
 

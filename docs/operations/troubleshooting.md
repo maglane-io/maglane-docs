@@ -117,7 +117,7 @@ Set `CORS_ALLOWED_ORIGINS` to the exact origin shown in the browser, including
 scheme and any nondefault port. A NAS or remote server opened through a LAN
 address is a different origin from `localhost`.
 
-```dotenv
+```ini
 CORS_ALLOWED_ORIGINS=http://nas.local:5050
 ```
 

@@ -1,4 +1,6 @@
 ---
+sidebar_label: Installation
+title: "Install Maglane with Docker Compose"
 description: "Choose an installation method, configure secrets and persistence, and start the bundled Docker stack."
 ---
 

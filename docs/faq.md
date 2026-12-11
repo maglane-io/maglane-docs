@@ -1,4 +1,6 @@
 ---
+sidebar_label: FAQ
+title: "Maglane FAQ"
 description: "Frequently asked questions about Maglane installation, proxy pools, rotating listener ports, health checks, and credential encryption."
 ---
 

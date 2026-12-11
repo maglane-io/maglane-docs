@@ -1,4 +1,6 @@
 ---
+sidebar_label: Updating
+title: "Update Maglane"
 description: Update Maglane with the same Compose project, explicit migrations, verification, and a recoverable rollback plan.
 ---
 
@@ -44,7 +46,7 @@ flowchart TD
 
 Frontend and backend images have separate version settings in `.env`:
 
-```dotenv
+```ini
 MAGLANE_BACKEND_IMAGE=maglane/backend
 MAGLANE_BACKEND_TAG=latest
 MAGLANE_FRONTEND_IMAGE=maglane/frontend
@@ -85,13 +87,20 @@ For a Git checkout of the distribution repository, use its wrapper:
 
 On Windows CMD:
 
-```bat
+```batch
 scripts\update-stack.bat
 ```
 
 The bundled helpers stop the backend, run the new image's migration, and restart
 only after it succeeds. Read the output before leaving the maintenance window.
-Do not start an old backend to work around a migration failure.
+
+:::danger
+
+Do not start an old backend to work around a migration failure. Keep the
+backends stopped, inspect the error, and restore the matching backup if you
+need to roll back.
+
+:::
 
 ## Keep the same Compose configuration
 
@@ -110,7 +119,7 @@ The Git checkout wrappers use the same logic.
 After `docker compose down`, there is no backend container to inspect. Save your
 selection in `.env` before removing containers:
 
-```dotenv
+```ini
 COMPOSE_FILE=docker-compose.yml:docker-compose.production.yml
 # Set this too if the installation uses a custom project name:
 # COMPOSE_PROJECT_NAME=maglane-production

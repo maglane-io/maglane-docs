@@ -7,15 +7,16 @@ import {useThemeConfig} from '@docusaurus/theme-common';
 import CollapseButton from '@theme/DocSidebar/Desktop/CollapseButton';
 import Content from '@theme/DocSidebar/Desktop/Content';
 import NavbarColorModeToggle from '@theme/Navbar/ColorModeToggle';
+import SearchBar from '@theme/SearchBar';
 import type {Props} from '@theme/DocSidebar/Desktop';
 
 import styles from './styles.module.css';
 
 /*
  * The desktop docs sidebar laid out like the Maglane dashboard's: the logo at
- * the top, the page tree in the middle, and the top bar's right-hand links
- * (website, GitHub) and theme toggle at the bottom where the dashboard
- * keeps the account menu. Desktop docs pages hide the top bar (see
+ * the top with search under it, the page tree in the middle, and the top
+ * bar's links (blog, website, GitHub) and theme toggle at the bottom where
+ * the dashboard keeps the account menu. Desktop docs pages hide the top bar (see
  * custom.css), so these replace its contents there.
  */
 function DocSidebarDesktop({path, sidebar, onCollapse, isHidden}: Props) {
@@ -29,7 +30,7 @@ function DocSidebarDesktop({path, sidebar, onCollapse, isHidden}: Props) {
   const logoDark = useBaseUrl(logo?.srcDark ?? logo?.src ?? '');
   const footLinks = items.filter(
     (item): item is typeof item & {href: string} =>
-      item.position === 'right' && typeof item.href === 'string',
+      typeof item.href === 'string',
   );
 
   return (
@@ -42,9 +43,14 @@ function DocSidebarDesktop({path, sidebar, onCollapse, isHidden}: Props) {
             sources={{light: logoLight, dark: logoDark}}
           />
         )}
-        <span className={styles.brandTitle}>{title}</span>
-        <span className={styles.brandSuffix}>Docs</span>
+        <span>
+          <span className={styles.brandTitle}>{title}</span>{' '}
+          <span className={styles.brandSuffix}>Docs</span>
+        </span>
       </Link>
+      <div className={styles.search}>
+        <SearchBar />
+      </div>
       <Content path={path} sidebar={sidebar} />
       <div className={styles.foot}>
         <div className={styles.footLinks}>

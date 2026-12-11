@@ -1,5 +1,5 @@
 ---
-description: Read and persist per-account notification read status across browsers.
+description: REST API reference for reading and saving per-account notification read status in Maglane, so read state follows you across browsers.
 ---
 
 # REST: notifications

@@ -1,5 +1,6 @@
 ---
-title: AbuseIPDB
+sidebar_label: AbuseIPDB
+title: "AbuseIPDB plugin: proxy IP reputation"
 description: Configure AbuseIPDB IP reputation checks, automatic quota pacing, and proxy reputation scoring.
 ---
 

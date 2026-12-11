@@ -1,5 +1,5 @@
 ---
-description: Upgrade an existing Magpie installation after the rename to Maglane.
+description: "Upgrade an existing Magpie installation to Maglane: new image names, MAGPIE_* environment fallbacks, the Redis upgrade order, and webhook headers."
 ---
 
 # Upgrade to Maglane

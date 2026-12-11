@@ -1,8 +1,10 @@
 ---
+sidebar_label: Data storage
+title: "Data storage reference"
 description: "Data storage reference for Maglane covering PostgreSQL authoritative records, Redis active proxy queues, result streams, and derived views."
 ---
 
-# Data Storage
+# Data storage
 
 Read [results, storage, and replay](../backend/results-and-storage.md) for a
 step-by-step explanation. This reference describes the persisted models.

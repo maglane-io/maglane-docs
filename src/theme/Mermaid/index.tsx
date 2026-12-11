@@ -87,13 +87,19 @@ function Mermaid(props: Props): ReactNode {
 }
 
 // Expose each rendered SVG's natural width so the CSS can size it without
-// upscaling. Mermaid renders asynchronously, so watch for the SVG to appear.
-function useDiagramWidth(viewport: React.RefObject<HTMLDivElement | null>, active = true) {
+// upscaling, and report whether the diagram is wider than its viewport.
+// Mermaid renders asynchronously, so watch for the SVG to appear.
+function useDiagramWidth(
+  viewport: React.RefObject<HTMLDivElement | null>,
+  active = true,
+  onOverflow?: (overflows: boolean) => void,
+) {
   useEffect(() => {
     const root = viewport.current;
     if (!active || !root) {
       return undefined;
     }
+    const measure = () => onOverflow?.(root.scrollWidth > root.clientWidth + 1);
     const apply = () => {
       root.querySelectorAll('svg').forEach((svg) => {
         const width = svg.viewBox?.baseVal?.width;
@@ -101,21 +107,62 @@ function useDiagramWidth(viewport: React.RefObject<HTMLDivElement | null>, activ
           svg.style.setProperty('--diagram-width', `${width}px`);
         }
       });
+      measure();
     };
     apply();
-    const observer = new MutationObserver(apply);
-    observer.observe(root, {childList: true, subtree: true});
+    const mutations = new MutationObserver(apply);
+    mutations.observe(root, {childList: true, subtree: true});
+    const resizes = new ResizeObserver(measure);
+    resizes.observe(root);
+    return () => {
+      mutations.disconnect();
+      resizes.disconnect();
+    };
+  }, [viewport, active, onOverflow]);
+}
+
+// Load Mermaid (a large script) only once a diagram is near the screen.
+function useNearViewport(element: React.RefObject<HTMLElement | null>): boolean {
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const target = element.current;
+    if (near || !target) {
+      return undefined;
+    }
+    if (typeof IntersectionObserver === 'undefined') {
+      setNear(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNear(true);
+        }
+      },
+      {rootMargin: '800px 0px'},
+    );
+    observer.observe(target);
     return () => observer.disconnect();
-  }, [viewport, active]);
+  }, [element, near]);
+  return near;
+}
+
+// Every docs diagram declares an accTitle; it names the figure and its dialog.
+function diagramTitle(value: string): string {
+  return /^\s*accTitle:\s*(.+?)\s*$/m.exec(value)?.[1] ?? 'Diagram';
 }
 
 export default function ExpandableMermaid(props: Props): ReactNode {
   const [expanded, setExpanded] = useState(false);
+  const [overflows, setOverflows] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const figure = useRef<HTMLElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const expandedViewport = useRef<HTMLDivElement>(null);
-  useDiagramWidth(viewport);
+  const near = useNearViewport(figure);
+  const title = diagramTitle(props.value);
+  useDiagramWidth(viewport, near, setOverflows);
   useDiagramWidth(expandedViewport, expanded);
 
   useEffect(() => {
@@ -125,14 +172,15 @@ export default function ExpandableMermaid(props: Props): ReactNode {
   }, [expanded]);
 
   return (
-    <figure className={styles.figure}>
-      <div ref={viewport} className={styles.viewport} role="region" aria-label="Diagram" tabIndex={0}>
-        <Mermaid {...props} />
+    <figure ref={figure} className={styles.figure}>
+      <div ref={viewport} className={styles.viewport} role="group" aria-label={title}
+        {...(overflows && {tabIndex: 0})}>
+        {near && <Mermaid {...props} />}
       </div>
       <figcaption className={styles.caption}>
-        <span>Scroll to see a wide diagram, or open a larger view.</span>
-        <button type="button" className="button button--sm button--secondary"
-          aria-haspopup="dialog" onClick={() => setExpanded(true)}>
+        <span>{overflows ? 'Scroll sideways to see the whole diagram, or open a larger view.' : title}</span>
+        <button type="button" className={styles.action}
+          aria-haspopup="dialog" aria-label={`Expand diagram: ${title}`} onClick={() => setExpanded(true)}>
           Expand diagram
         </button>
       </figcaption>
@@ -140,12 +188,12 @@ export default function ExpandableMermaid(props: Props): ReactNode {
         <dialog ref={dialog} className={styles.dialog} aria-labelledby={titleId}
           onClose={() => setExpanded(false)}>
           <div className={styles.dialogHeader}>
-            <h2 id={titleId}>Diagram</h2>
-            <button type="button" className="button button--secondary" autoFocus
+            <h2 id={titleId}>{title}</h2>
+            <button type="button" className={styles.action} autoFocus
               onClick={() => dialog.current?.close()}>Close diagram</button>
           </div>
-          <div ref={expandedViewport} className={`${styles.viewport} ${styles.expanded}`} role="region"
-            aria-label="Expanded diagram" tabIndex={0}>
+          <div ref={expandedViewport} className={`${styles.viewport} ${styles.expanded}`} role="group"
+            aria-label={title} tabIndex={0}>
             <Mermaid {...props} />
           </div>
         </dialog>

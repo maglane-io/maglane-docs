@@ -1,4 +1,5 @@
 ---
+title: Installation
 description: "Find the current quick start, complete installation guide, and source development setup."
 slug: /installation
 ---
