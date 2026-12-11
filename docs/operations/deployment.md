@@ -26,7 +26,7 @@ or your host firewall. Those belong to the deployment configuration.
 ## Understand the network paths
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Deployment traffic and private services
     accDescr: Browser traffic reaches a TLS ingress and the frontend, whose API proxy forwards requests to the backend. Proxy clients connect separately to published rotating listener ports. The backend connects to private PostgreSQL and Redis services and to approved outbound destinations.
     B[Browser] -->|HTTPS| I[TLS ingress]

@@ -208,7 +208,6 @@ export default function ExpandableMermaid(props: Props): ReactNode {
 
   return (
     <figure ref={figure} className={styles.figure} data-diagram-key={key}>
-      {overflows && <span className={styles.scrollHint} aria-hidden="true">Scroll sideways →</span>}
       <div ref={viewport} className={`${styles.viewport} ${overflows ? styles.scrolls : ''}`} role="group"
         aria-label={overflows ? `${title}, scrolls sideways` : title}
         {...(overflows && {tabIndex: 0})}>
@@ -217,10 +216,17 @@ export default function ExpandableMermaid(props: Props): ReactNode {
       </div>
       <figcaption className={styles.caption}>
         <span>{title}</span>
-        <button type="button" className={styles.action}
-          aria-haspopup="dialog" aria-label={`Expand diagram: ${title}`} onClick={() => setExpanded(true)}>
-          Expand diagram
-        </button>
+        <span className={styles.actions}>
+          {/* Always present, so showing it never changes the caption's height. */}
+          <span className={styles.scrollHint} aria-hidden="true"
+            style={{visibility: overflows ? 'visible' : 'hidden'}}>
+            Scroll sideways →
+          </span>
+          <button type="button" className={styles.action}
+            aria-haspopup="dialog" aria-label={`Expand diagram: ${title}`} onClick={() => setExpanded(true)}>
+            Expand diagram
+          </button>
+        </span>
       </figcaption>
       {expanded && (
         <dialog ref={dialog} className={styles.dialog} aria-labelledby={titleId}

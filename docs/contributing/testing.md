@@ -103,7 +103,7 @@ From `maglane-docs`:
 npm ci
 npm run typecheck
 npm run build
-npm run serve
+npm run preview
 ```
 
 The build checks internal links and anchors. Mermaid rendering is a browser

@@ -40,7 +40,7 @@ The generated static output is written to `build/`.
 [Dependency security review](DEPENDENCY_SECURITY.md) records the build-tool
 overrides and the applicability of remaining audit findings.
 
-The build checks internal links and anchors strictly. Run `npm run serve` to
+The build checks internal links and anchors strictly. Run `npm run preview` to
 inspect the result. Mermaid diagrams render in the browser and include
 accessible descriptions, horizontal scrolling, and an expandable view. Check
 changed diagrams in light/dark themes and at desktop/mobile widths.

@@ -1,6 +1,5 @@
 /* Diagrams as dashboard panels, in the console skin's tokens (custom.css). */
 .figure {
-  position: relative;
   margin: 1.5rem 0;
   border: 1px solid var(--docs-line);
   border-radius: 8px;
@@ -63,17 +62,17 @@
     linear-gradient(to left, rgb(255 255 255 / 12%), transparent) right / 0.9rem 100% no-repeat scroll;
 }
 
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
 .scrollHint {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  padding: 2px 8px;
-  border: 1px solid var(--docs-line);
-  border-radius: 999px;
-  background: var(--docs-bg);
-  color: var(--docs-text-2);
+  color: var(--docs-text-3);
   font-size: 12px;
-  pointer-events: none;
+  white-space: nowrap;
 }
 
 .caption {

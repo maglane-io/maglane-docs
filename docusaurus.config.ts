@@ -222,6 +222,8 @@ const config: Config = {
           href: 'https://maglane.io/blog/',
           html: 'Blog',
           target: '_self',
+          // Keep the referrer for the website's analytics.
+          rel: 'noopener',
           position: 'left',
         },
         {
@@ -232,6 +234,7 @@ const config: Config = {
           href: 'https://maglane.io/',
           html: 'Website',
           target: '_self',
+          rel: 'noopener',
           position: 'right',
         },
         {

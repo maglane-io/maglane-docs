@@ -39,7 +39,7 @@ bundle off the host.
 :::
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Coordinated backup and restore
     accDescr: Stop every backend writer and freeze Redis persistence. Capture PostgreSQL, Redis, configuration, and keys as one bundle. Restore that bundle to fresh volumes using matching application versions, then verify application behavior.
     A[Stop all backend writers] --> B[Stop Redis]
