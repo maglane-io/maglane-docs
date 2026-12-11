@@ -717,6 +717,14 @@ body {
   font-size: 14px;
 }
 
+/* On phones the focused search box widens over the brand; hide the brand
+ * while it does so the two never overlap. */
+@media (max-width: 576px) {
+  .navbar:has(.navbar__search-input:focus) .navbar__brand {
+    visibility: hidden;
+  }
+}
+
 .navbar__search-input::placeholder {
   color: var(--docs-text-3);
 }

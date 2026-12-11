@@ -48,7 +48,7 @@ manage the same workspace resources.
 | Learn by doing | [Your first proxy workflow](learn/first-proxy.md) |
 | Add sources, tags, and alerts | [Build a pool that maintains itself](learn/automate-a-pool.md) |
 | Explain an empty pool or an unknown health result | [Observe and troubleshoot](learn/observe-and-troubleshoot.md) |
-| Migrate from Scrapoxy or mubeng | [Maglane blog](https://maglane.io/blog/) |
+| Migrate from Scrapoxy or mubeng | <a href="https://maglane.io/blog/">Maglane blog</a> |
 | Understand the implementation | [Backend internals](backend/index.md) and [architecture](reference/architecture.md) |
 | Look up a term | [Glossary](learn/glossary.md) |
 | Get a quick answer | [FAQ](faq.md) |

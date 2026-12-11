@@ -151,12 +151,16 @@ function useNearViewport(element: React.RefObject<HTMLElement | null>): boolean 
 
 // Holds the diagram's recorded size (scripts/measure-diagrams.mjs) until
 // Mermaid draws it. It is an empty SVG with the same viewBox, so the viewport's
-// SVG sizing rules give it exactly the height the diagram will take.
+// SVG sizing rules give it exactly the height the diagram will take. The div
+// stands in for Mermaid's container, so the placeholder overflows (and makes
+// the viewport scroll) exactly when the drawn diagram will.
 function DiagramPlaceholder({size}: {size: [number, number]}): ReactNode {
   const [width, height] = size;
   return (
-    <svg className={styles.placeholder} viewBox={`0 0 ${width} ${height}`} aria-hidden="true"
-      style={{maxWidth: `${width}px`, ['--diagram-width' as string]: `${width}px`}} />
+    <div className={styles.placeholder} aria-hidden="true">
+      <svg viewBox={`0 0 ${width} ${height}`}
+        style={{maxWidth: `${width}px`, ['--diagram-width' as string]: `${width}px`}} />
+    </div>
   );
 }
 
