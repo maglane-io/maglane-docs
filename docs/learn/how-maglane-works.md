@@ -16,7 +16,7 @@ flowchart LR
     accTitle: A request through a proxy
     accDescr: An application sends a request through a proxy to a target. The response returns through the proxy.
     App["Your application"] -->|"request"| Proxy["Proxy server"]
-    Proxy -->|"forwarded request"| Site["Target website"]
+    Proxy -->|"forwarded"| Site["Target website"]
     Site -. "response" .-> Proxy
     Proxy -. "response" .-> App
 ```

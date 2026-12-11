@@ -21,12 +21,12 @@ and waiting for live checks can take longer.
 
 | Stage | Time | What you will be able to do |
 | --- | --- | --- |
-| 1. [How Maglane works](how-maglane-works.md) | 15 min | Draw the path from your application to a target through a proxy. |
-| 2. [Quick start](../getting-started/quick-start.md) and [first login](../getting-started/first-login.md) | 20 min | Start the services and identify your active workspace. |
-| 3. [Your first proxy workflow](first-proxy.md) | 30 min | Import, inspect, pause, and use a route through a rotator. |
-| 4. [Build a pool that maintains itself](automate-a-pool.md) | 20 min | Connect sources, tags, checker rules, and alerts. |
-| 5. [Observe and troubleshoot](observe-and-troubleshoot.md) | 15 min | Locate a failure in the import, check, result, or traffic stage. |
-| 6. [Backend internals](../backend/index.md) | 60 min | Trace the same workflow through the Go code and its storage boundaries. |
+| 1. [How Maglane works](how-maglane-works.md) | 15&nbsp;min | Draw the path from your application to a target through a proxy. |
+| 2. [Quick start](../getting-started/quick-start.md) and [first login](../getting-started/first-login.md) | 20&nbsp;min | Start the services and identify your active workspace. |
+| 3. [Your first proxy workflow](first-proxy.md) | 30&nbsp;min | Import, inspect, pause, and use a route through a rotator. |
+| 4. [Build a pool that maintains itself](automate-a-pool.md) | 20&nbsp;min | Connect sources, tags, checker rules, and alerts. |
+| 5. [Observe and troubleshoot](observe-and-troubleshoot.md) | 15&nbsp;min | Locate a failure in the import, check, result, or traffic stage. |
+| 6. [Backend internals](../backend/index.md) | 60&nbsp;min | Trace the same workflow through the Go code and its storage boundaries. |
 
 The full path is about 2 hours 40 minutes. Stages 1 through 5 form the user introduction.
 You can return to the backend section later.
