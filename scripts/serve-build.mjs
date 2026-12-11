@@ -48,7 +48,13 @@ async function send(response, status, file, range) {
 // its base URL, ending in /docs/.
 export async function serveBuild(port = 0) {
   const server = createServer(async (request, response) => {
-    const path = normalize(decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
+    let path;
+    try {
+      path = normalize(decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
+    } catch {
+      response.writeHead(400).end();
+      return;
+    }
     if (!path.startsWith('/docs/')) {
       response.writeHead(302, {location: '/docs/'}).end();
       return;
