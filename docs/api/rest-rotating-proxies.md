@@ -31,8 +31,8 @@ their fields; those filters can legitimately leave an empty pool.
 ## Selection behavior
 
 Only active management in the selected workspace qualifies. A route needs
-successful current TCP evidence for the upstream protocol, plus any reputation
-and uptime conditions. Listener transport does not change the current TCP
+successful current TCP evidence for the upstream protocol, plus the configured
+[upstream filters](#upstream-filters), reputation and uptime conditions. Listener transport does not change the current TCP
 upstream requirement. Settings refreshes can temporarily make eligibility
 unknown. See [rotation internals](../backend/rotation.md).
 
@@ -61,6 +61,7 @@ Response:
       "listen_transport_protocol": "tcp",
       "uptime_filter_type": "min",
       "uptime_percentage": 95,
+      "filters": {"types": ["residential"], "max_response_time_ms": 800},
       "alive_proxy_count": 340,
       "listen_port": 20042,
       "auth_required": false,
@@ -92,6 +93,7 @@ Request:
   "auth_required": false,
   "auth_username": "",
   "auth_password": "",
+  "filters": {"types": ["residential"], "max_response_time_ms": 800},
   "reputation_labels": ["good", "neutral"]
 }
 ```
@@ -120,6 +122,52 @@ An empty instances response is not solved by retrying the same `instance_id`.
 Check heartbeat availability, the instance's stable identity, assigned listeners,
 and port capacity. A `409` from `/next` calls for inspecting route eligibility
 in that workspace.
+
+### Upstream filters
+
+The optional `filters` object accepts the following keys. Omitted fields and
+empty lists add no condition. All configured conditions must pass. Names are
+trimmed and matched case-insensitively. Responses return normalized filters.
+Use `GET /api/proxyFilters` for workspace country and type names and tag IDs.
+
+| Key | Match |
+| --- | --- |
+| `locations` | Up to 256 alternatives. Each requires `country` and optionally narrows it with exact `region` and/or `city` names. |
+| `isps` | Any of up to 32 literal substrings of an ISP or organization name. |
+| `tag_ids` | All of up to 64 existing workspace tag IDs. |
+| `types` | Any of up to 32 estimated proxy types. |
+| `anonymity_levels` | Any of up to 16 levels, such as `elite`, `anonymous`, or `transparent`. |
+| `ports` | Any of up to 128 upstream ports from 1 to 65535. |
+| `has_auth` | Boolean. True requires a username and password, false excludes such routes. |
+| `max_response_time_ms` | Integer from 1 to 65535. |
+| `max_check_age_minutes` | Integer from 1 to 525600. |
+| `min_reputation_score` | Integer from 0 to 100. Requires a recorded overall score. |
+
+For example, this `filters` value selects routes in Germany or Vienna with
+both tags and a recent check. Substitute tag IDs from your workspace.
+
+```json
+{
+  "locations": [{"country": "Germany"}, {"country": "Austria", "city": "Vienna"}],
+  "tag_ids": [7, 12],
+  "max_check_age_minutes": 15
+}
+```
+
+## `PUT /api/rotatingProxies/{id}/filters`
+
+Requires operator or higher. Replace the entire [upstream filters](#upstream-filters)
+object for an existing listener. The following request sets a response time
+limit and removes any other conditions in that object.
+
+```json
+{"filters": {"max_response_time_ms": 500}}
+```
+
+Send `{"filters": {}}` to clear the object. Missing or null `filters` return
+`400`. A successful update returns `204` and takes effect at the next upstream
+selection. It leaves protocol, uptime, reputation labels, port, listener
+credentials and cursor unchanged. Use the list endpoint to refresh counts.
 
 ## `GET /api/rotatingProxies/instances`
 

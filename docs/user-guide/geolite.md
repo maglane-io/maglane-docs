@@ -53,6 +53,15 @@ If [IPGeolocation.io](ipgeolocation.md) is also enabled and holds a fresh cached
 classification for an IP, GeoLite refreshes do not overwrite that provider
 label.
 
+## City and region filters
+
+For local city and region data, place a current `GeoLite2-City.mmdb` in
+`data/geolite/` alongside the ASN database on **each backend replica**.
+Restart the backend to load it and allow the geo refresh to run. Maglane
+prefers this file for country, region and city names. The automatic updater
+and Redis distribution still manage only Country and ASN, so keep the optional
+City file up to date yourself. Alternatively, use [IPGeolocation.io](ipgeolocation.md).
+
 ## Updates and multi-instance replicas
 
 Databases are written atomically to `data/geolite/GeoLite2-Country.mmdb` and

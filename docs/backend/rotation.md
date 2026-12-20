@@ -47,7 +47,7 @@ flowchart TD
     Client["Accept client and validate listener auth"] --> Lock["Lock rotator row in transaction"]
     Lock --> Active["Restrict to active management in this workspace"]
     Active --> Evidence["Require current successful TCP evidence for upstream protocol"]
-    Evidence --> Policy["Apply reputation and uptime filters"]
+    Evidence --> Policy["Apply upstream pool filters"]
     Policy --> Candidate{"Eligible route exists?"}
     Candidate -->|"No"| Empty["Return no usable upstream"]
     Candidate -->|"Yes"| Cursor["Advance cursor and load workspace credentials"]
@@ -66,8 +66,10 @@ Default settings disable all checks or the pool is empty. The UI warns when
 Default has no enabled protocols, but still allows creation. Enable checks in
 Default settings or matching tag rules to build a usable pool. A tag rule can
 also remove a protocol from particular routes or change their checker transport,
-excluding those routes. Uptime filters use the workspace's matching TCP evidence
-too.
+excluding those routes. Uptime, response time, check age and anonymity use the workspace's
+matching TCP evidence. [Other pool filters](../api/rest-rotating-proxies.md#upstream-filters)
+read stored route metadata, overall reputation, workspace credentials and
+tag assignments. Rotation performs no live geolocation or ISP lookups.
 
 ## What selection does and does not guarantee
 

@@ -12,10 +12,48 @@ For a guided setup and curl request, follow
 The [rotation internals chapter](../backend/rotation.md) explains current TCP
 evidence, cursor selection, and tunnel behavior.
 
+## Choose the upstream pool
+
+Open **Upstream filters** in the creation form. Leave fields blank to keep
+the full pool allowed by the selected protocol, reputation labels and uptime.
+Each additional filter narrows that pool. The endpoint details show the saved
+filters. The eligible count, manual rotation, live listener and usable-route
+alerts all use the same rules.
+
+- **Locations** match any selected area. For example, select Germany under
+  **Whole countries**, then add Austria with Vienna as the city. That admits
+  all of Germany and only Vienna in Austria. Selecting all of Austria as well
+  would admit every Austrian city.
+- **ISP contains** accepts comma-separated parts of names. Either `Telekom`
+  or `Comcast` matches when you enter `Telekom, Comcast`.
+- **Required tags** must all be assigned in this workspace. Removing a tag
+  assignment immediately excludes that route from new selections. Deleting a
+  required tag leaves the pool empty, even if a new tag has the same name.
+- **Proxy type**, **anonymity** and **upstream ports** each accept any of
+  their selected values. **Upstream credentials** refers to the upstream
+  proxy's username and password. Listener access is configured separately.
+- **Max response time** and **max check age** use the latest qualifying
+  check for the upstream protocol. **Min reputation score** uses the overall
+  score from 0 to 100. All limits include their endpoints.
+
+A route without the requested location or ISP data cannot match that filter.
+[IPGeolocation.io](ipgeolocation.md) or an optional [GeoLite City database](geolite.md)
+can supply city and region names. ISP matching uses the stored company or ASN
+organization and any ISP reported by AbuseIPDB. Allow enrichment to refresh
+after an upgrade. If the count is zero, check the selected protocol and tags
+first, then try fewer filters.
+
+To change an existing pool, open the endpoint details and select **Edit
+upstream filters**. Save to apply the policy to new selections. The listener
+keeps its address, credentials and rotation cursor. Existing connections
+continue using their selected upstream. **Clear filters** removes the
+additional conditions while keeping the original uptime and reputation labels.
+
 ## Endpoints
 
 - `GET /api/rotatingProxies`
 - `POST /api/rotatingProxies`
+- `PUT /api/rotatingProxies/{id}/filters`
 - `DELETE /api/rotatingProxies/{id}`
 - `POST /api/rotatingProxies/{id}/next`
 
