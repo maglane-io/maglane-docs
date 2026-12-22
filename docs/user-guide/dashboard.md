@@ -1,30 +1,39 @@
 ---
 sidebar_label: Dashboard
-description: "Interpret Maglane workspace dashboard metrics, proxy inventory counts, monthly check usage, reputation, country, and judge breakdowns."
+description: "Read the Maglane dashboard: alive proxies and their history, problems that need attention, protocols, usage, reputation, and countries."
 ---
 
 # Maglane dashboard and proxy metrics
 
-Open `/dashboard` to see the selected workspace's totals and trends. Confirm
+Open `/dashboard` to see how many of the selected workspace's proxies work, what
+needs your attention, and which proxies and sources are worth using. Confirm
 the workspace in the top bar before comparing numbers with another member.
-An empty dashboard on a new installation is expected until routes and checks
-have been recorded.
+A workspace without proxies shows how to add the first ones.
 
 ## Read the measurements
 
-| Measurement | What to use it for | What it does not prove |
+| Card | What to use it for | What it does not prove |
 | --- | --- | --- |
-| Proxy inventory | Understand how much the workspace stores. | Total stored proxies are not all active or usable by a rotator. |
-| Checks this month and total checks | Follow the check requests charged to the workspace, retries included. "Checks this month" is the allowance period. | A check is not a request made by your application. |
-| Proxy history and snapshots | Compare inventory and health trends. | An older snapshot does not define a route's current health. |
-| Reputation breakdown | See how recorded quality evidence is distributed. | A good label does not replace a successful current check. |
-| Country breakdown | Inspect location data when enrichment is available. | Hostname routes do not acquire IP enrichment just because DNS resolves. |
-| Judge quality breakdown | Investigate a test destination that fails across routes. | A failed judge check alone cannot identify whether the judge or proxy caused it. |
+| Alive proxies | See how many active proxies passed their latest check, how that changed in 24 hours, and the history of the last 24 hours, 7 days, or 30 days. | An alive proxy is not automatically usable by every rotator. |
+| Needs attention | Find open alert incidents, rotating proxies without alive proxies, allowances that are used up or running out, and scrape sources that returned nothing. | An empty list covers these checks only. |
+| Rotating proxies | Copy a listener address and see its usable proxies and last use. | The count is the eligible pool, not the traffic. |
+| Best scrape sources | Compare sources by their alive proxies. | A proxy found by several sources counts for each of them. |
+| Usage | Follow the checks and scrapes of the monthly allowance, retries included. | A check is not a request made by your application. |
+| Protocols | See how many alive proxies support HTTP, HTTPS, SOCKS4, and SOCKS5. | The counts do not add up to the alive total: a proxy can support several protocols. |
+| Reputation | See how recorded quality evidence is distributed over the active proxies. | A good label does not replace a successful current check. |
+| Anonymity | Compare the anonymity levels of passed checks. | It counts checks per judge, not proxies. |
+| Fastest proxies | Pick proxies by their best response time. | The time was measured against a judge, not your target. |
+| Countries | Inspect location data when enrichment is available. | Hostname routes do not acquire IP enrichment just because DNS resolves. |
 
-Active, paused, and archived are lifecycle states. Alive, dead, and unknown
-describe health under the workspace's current checker settings. Use the
-workspace page for active capacity and a rotator's usable count for its
-eligible pool. These numbers answer different questions.
+Active, paused, and archived are lifecycle states. The card under the chart
+splits the active proxies further: **Dead** proxies failed their latest check on
+every protocol, and **Not checked yet** means there is no result under the
+current checker settings. Most counts open the proxy list with the matching
+filters. This replaces the filters you last applied there.
+
+Use the workspace page for active capacity and a rotator's usable count for its
+eligible pool. These numbers answer different questions. The results of each
+judge are on the [judges page](checker-and-judges.md).
 
 ## Investigate a change
 
@@ -60,8 +69,8 @@ A page load that finds an old snapshot starts one rebuild and waits up to two
 seconds for it. Each workspace is rebuilt at most once every 30 seconds across
 all instances, and a workspace nobody views is never rebuilt.
 
-The health figures are alive routes, recent checks, fastest routes and the
-judge breakdown. After you change checker settings, the backend applies the
+The health figures are alive, dead and unchecked proxies, protocols, anonymity
+and the fastest proxies. After you change checker settings, the backend applies the
 change and then builds the health figures again under the new settings. On a
 large workspace this takes minutes. Meanwhile the dashboard keeps showing the
 last results, labelled **Previous results** with their age. The header also
@@ -72,15 +81,18 @@ The previous figures stay visible while the page keeps checking for new
 results for up to 30 minutes. It replaces them as soon as results for the new
 settings are ready. Inventory figures stay visible throughout.
 
-"Checks this month" and "Total checks" are read live from the usage meter on
-every load. "Checks this month" uses the same count as the workspace
-allowance; the workspace page can run up to about a minute ahead because it
-also counts usage not yet written. "Total checks" adds the best available
-count for each month since the workspace was created: the checker's metered
-requests where they exist, and the statistics count for earlier months.
+The month's checks are read live from the usage meter on every load. They use
+the same count as the workspace allowance; the workspace page can run up to
+about a minute ahead because it also counts usage not yet written.
+
+Alive counts are recorded every ten minutes and kept for
+[`PROXY_SNAPSHOT_RETENTION_DAYS`](../reference/environment-variables.md#timeline-retention), 30
+days by default. A shorter retention shortens the 30-day chart.
 
 ## Data sources
 
-- GraphQL: `viewer.dashboardView`, `viewer.proxyHistory`, `viewer.proxySnapshots`
+- GraphQL: [`viewer.dashboardView`](../api/graphql.md#dashboard-view),
+  `viewer.aliveHistory`, `viewer.proxyHistory`
+- REST: alerts, rotating proxies, scrape sources, and workspace allowances
 
 For a guided first result, follow [your first proxy workflow](../learn/first-proxy.md).

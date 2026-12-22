@@ -44,7 +44,8 @@ Current schema exposes workspace-scoped data through:
 - Settings: workspace protocol/checker settings, judges, scraping source URLs,
   and per-member/workspace table-column preferences
 - Dashboard: counts and breakdowns
-- Proxy metrics: `proxyCount`, `proxyLimit`, `proxyHistory`, `proxySnapshots`
+- Proxy metrics: `proxyCount`, `proxyLimit`, `proxyHistory`, `aliveHistory`,
+  `proxySnapshots`
 - Paged resources: `proxies(page: Int!)`, `scrapeSources(page: Int!)`
 - Scrape-source URL helper list: `scrapeSourceUrls`
 
@@ -93,6 +94,8 @@ query DashboardData($proxyPage: Int!) {
       recentProxyChecks(limit: 8) { id ip port alive latestCheck }
       fastestAliveProxies(limit: 100) { id ip port responseTime country }
       aliveCount
+      statusBreakdown { alive dead unchecked }
+      aliveByProtocol { http https socks4 socks5 }
       proxyCount
     }
     proxyCount
@@ -118,6 +121,7 @@ query DashboardData($proxyPage: Int!) {
       }
     }
     proxyHistory(limit: 168) { count recordedAt }
+    aliveHistory(days: 30) { count recordedAt }
     proxySnapshots(limit: 168) {
       alive { count recordedAt }
       scraped { count recordedAt }
@@ -152,17 +156,34 @@ the dashboard page does so for up to a minute, and for up to 30 minutes while
   meter on every request, in every status. `collectedAt` does not describe
   them. Both count outbound check requests, retries included; they are Floats
   because lifetime totals exceed the 32-bit GraphQL `Int`.
-- `aliveCount`, `recentProxyChecks`, `fastestAliveProxies` and
-  `info.judgeValidProxies` are the health fields. Results under new checker
+- `aliveCount`, `statusBreakdown`, `aliveByProtocol`, `recentProxyChecks`,
+  `fastestAliveProxies` and `info.judgeValidProxies` are the health fields. Results under new checker
   settings take time to build. Until then the health fields keep the previous
   result, computed under the earlier settings, and `healthOutdated` is true.
   `healthCollectedAt` says when that result was collected.
   `checkerSettingsPending` is true while the backend is still applying the
   change. The health fields are null only when no result was ever built.
+- `statusBreakdown` puts every active route in one of `alive`, `dead` and
+  `unchecked`. `aliveByProtocol` counts a route once for each protocol it is
+  alive on, so its counts can add up to more than `alive`. Both use the proxy
+  list's filters, so each count is the total of the matching list.
 - `recentProxyChecks` accepts a limit up to 50 and `fastestAliveProxies` up to
   100.
 - The field is resolved once per request: aliases share one result and one
-  wait. `proxySnapshots` takes its latest alive point from the same snapshot.
+  wait. `aliveHistory` and `proxySnapshots` take their latest alive point from
+  the same snapshot.
+
+## Alive history
+
+`viewer.aliveHistory(days: Int = 1)` returns the recorded alive counts of the
+last 1 to 90 days, oldest first. Maglane records a count every ten minutes. Up
+to two days return every one of them. A longer history is divided into 360
+equal spans and keeps the last count of each, so every point is a recorded
+value, not an average. 30 days have a point every two hours.
+
+The history reaches back as far as `PROXY_SNAPSHOT_RETENTION_DAYS`, 30 days by
+default. `proxySnapshots(limit: Int)` still returns the newest counts, up to
+720.
 
 ## Update settings mutation
 

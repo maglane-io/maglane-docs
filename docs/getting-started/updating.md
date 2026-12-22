@@ -345,6 +345,10 @@ changes:
   or in a browser tab still running the previous frontend, the dashboard query
   fails validation in either direction and the page shows its error state.
   Retrying resends the same query; reload the page.
+- The dashboard also reads `statusBreakdown` and `aliveByProtocol` from
+  `viewer.dashboardView`, and `viewer.aliveHistory`. Update the backend first:
+  with an older backend the dashboard query fails validation and the page shows
+  its error state. An older frontend keeps working with the new backend.
 - GraphQL clients must omit `scrapingSources` from `UpdateUserSettingsInput`.
   The former no-op input now fails validation. Manage sources through REST.
   Settings mutations also reject negative or oversized checker integers.
