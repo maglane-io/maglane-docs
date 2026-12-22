@@ -1,15 +1,27 @@
 ---
 sidebar_label: FAQ
-description: "Frequently asked questions about Maglane installation, proxy pools, rotating listener ports, health checks, and credential encryption."
+description: "Frequently asked questions about Maglane: automated proxy scraping and checking, installation, rotating listener ports, health checks, and encryption."
 ---
 
 # Maglane FAQ
 
-## Where should I start if I have never used a proxy manager?
+<span id="where-should-i-start-if-i-have-never-used-a-proxy-manager" />
+
+## Where should I start if I am new to Maglane?
 
 Follow [Learn Maglane in an afternoon](learn/index.md). It introduces the parts,
 walks through one route, then explains automation and troubleshooting. The
 [backend section](backend/index.md) continues into the implementation.
+
+## Can Maglane automate scraping and checking public proxies?
+
+Yes. Add the public proxy lists you use as [scraping sources](user-guide/scraping-sources.md).
+Maglane scrapes them on a schedule, checks the proxies it finds, and keeps
+rechecking them. [Export the working ones](user-guide/proxies.md#export-proxies)
+or use them through a [rotating listener](user-guide/rotating-proxies.md), so you
+do not need a separate proxy scraper and proxy checker.
+[Build a pool that maintains itself](learn/automate-a-pool.md) walks through the
+setup.
 
 <span id="does-installing-magpie-give-me-a-working-proxy-pool" />
 
