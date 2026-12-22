@@ -10,7 +10,7 @@ For a guided explanation with checkpoints and source links, read
 
 Maglane is a multi-component system:
 
-- Go `1.27.4` API server (`internal/app/server` in `maglane-backend`)
+- Go `1.27.5` API server (`internal/app/server` in `maglane-backend`)
 - background job routines (`internal/jobs/*` in `maglane-backend`)
 - rotating proxy listener manager (`internal/rotatingproxy` in `maglane-backend`)
 - Angular `21` frontend (`src/app` in `maglane-frontend`)
