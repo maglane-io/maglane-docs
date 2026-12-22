@@ -1,8 +1,8 @@
 # Maglane Documentation
 
 The Docusaurus documentation source for [Maglane](https://maglane.io/), a
-self-hosted proxy manager that collects, checks, and rotates proxies, published
-at [maglane.io/docs](https://maglane.io/docs/).
+self-hosted proxy scraper, checker and rotator, published at
+[maglane.io/docs](https://maglane.io/docs/).
 
 Installation, the local demo, issues, and discussions are in the main
 repository, [maglane-io/maglane](https://github.com/maglane-io/maglane).

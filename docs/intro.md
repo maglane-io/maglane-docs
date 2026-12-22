@@ -1,19 +1,20 @@
 ---
 sidebar_label: Introduction
-title: Self-hosted proxy manager documentation
+title: Self-hosted proxy scraper, checker and rotator
 sidebar_position: 1
 slug: /
 hide_table_of_contents: true
-description: "Documentation for Maglane, the self-hosted proxy manager: import and check proxies, build a healthy pool, and serve it through rotating proxy listeners."
+description: "Documentation for Maglane, the self-hosted proxy scraper, checker and rotator: scrape or import proxies, keep checking them, and use the healthy ones."
 ---
 
 import Link from '@docusaurus/Link';
 
 # Understand your proxy pool with Maglane
 
-Maglane is a self-hosted proxy manager. You give it proxy addresses or webpages
-that list them. It checks those proxies repeatedly, records the results, and
-lets your applications connect through a rotating selection of healthy routes.
+Maglane is a self-hosted proxy scraper, checker and rotator. You give it proxy
+addresses or webpages that list them. It checks those proxies repeatedly,
+records the results, and lets your applications connect through a rotating
+selection of healthy routes.
 Multiple clients can share one rotating listener: each fresh request or
 connection picks the next healthy upstream, while an established CONNECT or
 SOCKS tunnel keeps its upstream until it closes. The web dashboard and API

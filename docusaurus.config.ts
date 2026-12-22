@@ -32,7 +32,7 @@ const fontFaces = [
 
 const config: Config = {
   title: 'Maglane Docs',
-  tagline: 'Documentation for Maglane, the self-hosted proxy manager',
+  tagline: 'Documentation for Maglane, the self-hosted proxy scraper, checker and rotator',
   favicon: 'img/favicon.ico',
   headTags: [
     {
