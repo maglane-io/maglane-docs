@@ -6,14 +6,14 @@ description: "Set up a local development environment for Maglane with Go, Node.j
 
 ## Prerequisites
 
-- Go `1.27.4` or newer
+- Go `1.27.5` or newer
 - Node.js `22.12+`
 - npm
 - Docker (for Postgres + Redis during local dev)
 
 The application components are maintained in separate repositories:
 
-- `maglane-backend`: Go `1.27.4`
+- `maglane-backend`: Go `1.27.5`
 - `maglane-frontend`: Angular `21`, Spartan UI, Tailwind CSS `4`; use the exact dependency versions in `package.json` and the lockfile.
 - `maglane-docs`: Docusaurus on Node.js `22.12+`
 
