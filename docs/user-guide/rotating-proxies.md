@@ -49,9 +49,17 @@ keeps its address, credentials and rotation cursor. Existing connections
 continue using their selected upstream. **Clear filters** removes the
 additional conditions while keeping the original uptime and reputation labels.
 
+## Follow the traffic
+
+The dashboard shows how many requests each rotating proxy received in the last
+24 hours and how many failed, with the reasons. See
+[the traffic of rotating proxies](dashboard.md#read-the-traffic-of-rotating-proxies)
+for what the figures mean.
+
 ## Endpoints
 
 - `GET /api/rotatingProxies`
+- `GET /api/rotatingProxies/traffic`
 - `POST /api/rotatingProxies`
 - `PUT /api/rotatingProxies/{id}/filters`
 - `DELETE /api/rotatingProxies/{id}`

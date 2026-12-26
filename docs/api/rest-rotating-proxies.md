@@ -74,6 +74,66 @@ Response:
 }
 ```
 
+## `GET /api/rotatingProxies/traffic`
+
+Requires viewer or higher. Returns what happened to the requests sent through
+the workspace's current rotating proxies.
+
+| Query parameter | Values | Default |
+| --- | --- | --- |
+| `hours` | `24` for steps of one hour, `168` for steps of six hours | `24` |
+
+Any other value returns `400`.
+
+```json
+{
+  "from": "2026-12-25T15:00:00Z",
+  "to": "2026-12-26T14:37:12Z",
+  "stepSeconds": 3600,
+  "recentFrom": "2026-12-26T14:15:00Z",
+  "monthBytes": 84000000000,
+  "series": [
+    {"start": "2026-12-26T14:00:00Z", "succeeded": 1628, "failed": 69}
+  ],
+  "rotators": [
+    {
+      "id": 5,
+      "range": {
+        "http": {
+          "bytes": 529824000,
+          "succeeded": 11038, "http4xx": 441, "http5xx": 39,
+          "noProxy": 0, "upstreamFailed": 176, "timedOut": 110, "internalFailed": 0,
+          "cancelled": 64,
+          "le100": 1368, "le250": 5565, "le500": 2749, "le1000": 1092,
+          "le2500": 264, "le5000": 0, "le10000": 0, "gt10000": 0
+        },
+        "tunnel": null
+      },
+      "recent": {"http": null, "tunnel": null}
+    }
+  ]
+}
+```
+
+- `from` is the start of the current UTC step minus 23 hours, or minus 27
+  six-hour steps. `range` covers everything since then.
+- `recent` covers the time since `recentFrom`, the start of the previous
+  quarter hour.
+- `http` counts forwarded requests, `tunnel` counts `CONNECT` and SOCKS
+  tunnels. A kind that was not used is `null`.
+- `succeeded` counts answers with any status and opened tunnels. `http4xx` and
+  `http5xx` are parts of it. The `le…` and `gt10000` fields split it by the
+  milliseconds until the response headers or the opened tunnel.
+- `noProxy`, `upstreamFailed`, `timedOut` and `internalFailed` add up to the
+  `failed` count of `series`. `cancelled` requests are in neither count.
+- Steps and rotating proxies without traffic are left out.
+- `monthBytes` is the traffic of the current UTC month and includes deleted
+  rotating proxies.
+
+New counts appear within about 15 seconds. The history reaches back eight days.
+[What the outcomes mean](../user-guide/dashboard.md#read-the-traffic-of-rotating-proxies)
+is explained with the dashboard.
+
 ## `POST /api/rotatingProxies`
 
 Requires operator or higher in the selected workspace.

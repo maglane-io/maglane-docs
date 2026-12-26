@@ -325,6 +325,14 @@ not skip it: an older backend still writes daily counters, and its statistics
 transactions fail once the tables are gone. Upgrades that skip releases keep
 the usual procedure of stopping every backend before migration.
 
+### Rotating proxy traffic
+
+The migration adds the `rotator_traffic` table. It starts empty, so the
+dashboard shows the traffic since the update. Update the backend before the
+frontend or together with it. With an older backend, the new dashboard leaves
+out the traffic figures and shows the active proxies by country instead of the
+alive ones.
+
 ## Frontend and API compatibility
 
 Deploy compatible frontend and backend releases together when crossing these

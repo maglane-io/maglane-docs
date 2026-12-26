@@ -96,6 +96,7 @@ query DashboardData($proxyPage: Int!) {
       aliveCount
       statusBreakdown { alive dead unchecked }
       aliveByProtocol { http https socks4 socks5 }
+      aliveByCountry { country count }
       proxyCount
     }
     proxyCount
@@ -156,8 +157,8 @@ the dashboard page does so for up to a minute, and for up to 30 minutes while
   meter on every request, in every status. `collectedAt` does not describe
   them. Both count outbound check requests, retries included; they are Floats
   because lifetime totals exceed the 32-bit GraphQL `Int`.
-- `aliveCount`, `statusBreakdown`, `aliveByProtocol`, `recentProxyChecks`,
-  `fastestAliveProxies` and `info.judgeValidProxies` are the health fields. Results under new checker
+- `aliveCount`, `statusBreakdown`, `aliveByProtocol`, `aliveByCountry`,
+  `recentProxyChecks`, `fastestAliveProxies` and `info.judgeValidProxies` are the health fields. Results under new checker
   settings take time to build. Until then the health fields keep the previous
   result, computed under the earlier settings, and `healthOutdated` is true.
   `healthCollectedAt` says when that result was collected.
@@ -167,6 +168,9 @@ the dashboard page does so for up to a minute, and for up to 30 minutes while
   `unchecked`. `aliveByProtocol` counts a route once for each protocol it is
   alive on, so its counts can add up to more than `alive`. Both use the proxy
   list's filters, so each count is the total of the matching list.
+- `aliveByCountry` lists the alive active routes per country, most first, and
+  leaves out countries without any. `info.countryBreakdown` counts all active
+  routes instead.
 - `recentProxyChecks` accepts a limit up to 50 and `fastestAliveProxies` up to
   100.
 - The field is resolved once per request: aliases share one result and one
@@ -176,7 +180,8 @@ the dashboard page does so for up to a minute, and for up to 30 minutes while
 ## Alive history
 
 `viewer.aliveHistory(days: Int = 1)` returns the recorded alive counts of the
-last 1 to 90 days, oldest first. Maglane records a count every ten minutes. Up
+last 1 to 90 days, oldest first. Maglane records a count every ten minutes,
+except while changed checker settings are applied. Up
 to two days return every one of them. A longer history is divided into 360
 equal spans and keeps the last count of each, so every point is a recorded
 value, not an average. 30 days have a point every two hours.

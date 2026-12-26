@@ -36,7 +36,7 @@ Primary persistent store for:
 - workspace-owned proxy tags and their managed-proxy assignments
 - scrape sources, workspace source settings, automatic-tag rules, and relations
 - SearXNG plugin state and discovered-source provenance (`searxng_states`, `searxng_discovered_sources`); `user_scrape_site.managed_by` marks plugin-managed subscriptions
-- rotating proxies
+- rotating proxies and the traffic counts of their last eight days
 
 Default Docker setup persists Postgres data via named volume `postgres_data`.
 
@@ -113,6 +113,14 @@ with plan constraints and private provider references. `workspace_usage_periods`
 stores monthly active/peak routes, check attempts, and reserved managed-traffic
 meters. Rotator request and payload-byte deltas are flushed to these rows in
 batches. Membership rows never contain capacity.
+
+`rotator_traffic` counts the requests of each rotating proxy by outcome, response
+time range, and kind (HTTP request or tunnel). Listeners count in memory and
+write every 15 seconds. Rows start as quarter hours; a background job merges
+them into hours after about two hours and into six-hour spans after about a
+day, and deletes them after eight days. The table therefore grows with the
+number of rotating proxies in use and not with their requests: at most about
+25 KB each, or 130 MB for 5,000 of them that are busy around the clock.
 
 `workspace_invitations` contains only live, account-bound offers. Each row stores the workspace, recipient account, requested access, expiry, notification state, and an inviter email snapshot. The inviter foreign key is nullable so the workspace can continue to manage the invitation after the inviter leaves. Acceptance, decline, revoke, and expiry cleanup delete the row; Maglane does not retain invitation history.
 
