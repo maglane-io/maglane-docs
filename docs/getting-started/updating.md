@@ -333,6 +333,29 @@ frontend or together with it. With an older backend, the new dashboard leaves
 out the traffic figures and shows the active proxies by country instead of the
 alive ones.
 
+### Compact statistics storage
+
+This release stores check history, latest results, and reputations in a smaller
+form. The migration converts the existing data and keeps check history, stored
+responses, and reputation signals. No new environment settings are needed.
+
+- **Allow time.** The migration rewrites the statistics, latest-result, and
+  reputation tables, and the backend does not serve until it finishes. A 1.1 GB
+  test database took 49 seconds and shrank to 0.7 GB. Larger databases take
+  longer.
+- **Allow disk space.** PostgreSQL keeps the old copy of a table until the new
+  one is complete. Before you start, have at least as much free space as the
+  database uses now.
+- **Stop every backend instance.** Older backends cannot read or write the
+  converted tables.
+- **Keep the coordinated backup.** There is no in-place downgrade. To roll back,
+  restore the matching PostgreSQL and Redis backups.
+
+Custom SQL that reads `proxy_statistics.check_evidence`,
+`proxy_statistics.response_body`, or `proxy_reputations.signals` must change.
+See the [storage reference](../reference/data-storage.md#postgresql).
+The `/api` responses keep their format.
+
 ## Frontend and API compatibility
 
 Deploy compatible frontend and backend releases together when crossing these
