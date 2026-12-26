@@ -91,6 +91,7 @@ query fan-out; fastest-route metadata loads after selecting the winners.
 - proxy statistics retention routine
 - proxy history routine
 - proxy snapshot routine
+- rotating proxy traffic routine (leader-elected; merges and expires traffic counts every ten minutes)
 - proxy geo refresh routine
 - orphan cleanup routine
 - GeoLite update routine
