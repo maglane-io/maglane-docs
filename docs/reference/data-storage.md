@@ -67,14 +67,24 @@ records after 24 hours and advances a full-refresh watermark before discarding
 them. Workspace deletion removes its journal. The active recent-checks index
 selects dashboard candidates before evidence aggregation.
 
-Physical check history remains one row per event. Its `check_evidence` records
-the verdict and configuration key for each participating workspace, together
-with transport and budget metadata. `proxy_latest_statistics` is keyed by
-workspace, configuration, route, and protocol. Current-health reads accept only
+Physical check history remains one row per event in `proxy_statistics`. Each
+row records the verdict and configuration of every participating workspace,
+together with transport and budget metadata. `checker_configs` gives each
+workspace and configuration key an integer ID. History stores that ID instead
+of the key: `evidence_id` for one workspace, `evidence_ids` for several. A
+positive ID means the check succeeded and a negative ID means it failed.
+`proxy_latest_statistics` is keyed by workspace, configuration, route, and
+protocol. Current-health reads accept only
 keys matching the current effective settings. Historical results retain their
 original attribution, and retention removes obsolete latest pointers outside
 checker workers. A pending projection suppresses current health until refresh
 succeeds.
+
+`proxy_response_bodies` stores each distinct judge response once, compressed
+when that makes it smaller. Checks refer to it through
+`proxy_statistics.response_body_id`. Reputation signals are stored in a compact
+binary form. SQL tools therefore cannot read responses or signals directly; use
+the [proxy API](../api/rest-proxies.md) instead.
 
 Runtime maintenance precreates monthly partitions. `proxy_statistic_streams`
 stores replay floors so retired event identities still reject historical replays;
