@@ -500,6 +500,11 @@ changes:
   `viewer.dashboardView`, and `viewer.aliveHistory`. Update the backend first:
   with an older backend the dashboard query fails validation and the page shows
   its error state. An older frontend keeps working with the new backend.
+- API clients that send a settings object to `DELETE /api/proxies` or
+  `DELETE /api/scrapingSources` must set `scope` to `"selected"` or `"all"`.
+  Other values now return `400 Bad Request`. Older backends treated them as
+  `"all"`. ID arrays work as before. See
+  [proxy deletion](../api/rest-proxies.md#delete-apiproxies).
 - GraphQL clients must omit `scrapingSources` from `UpdateUserSettingsInput`.
   The former no-op input now fails validation. Manage sources through REST.
   Settings mutations also reject negative or oversized checker integers.
