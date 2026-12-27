@@ -412,12 +412,13 @@ You are affected if you have rotating proxies and never set an instance ID:
   checkout wrappers find the ID that owns your rotating proxies before they
   replace the container. They save it to `.env` as `MAGLANE_INSTANCE_ID`. They
   change nothing if an ID is already configured or no rotating proxies exist.
-  If several backends are running or several IDs are possible, they print a
-  warning and continue without setting an ID. In that case, follow the steps
-  below.
+  If several backends are running, several IDs are possible, or the ID cannot be
+  read, they print a warning and continue without setting an ID. In that case,
+  follow the steps below.
 - **With a manual update.** If you run `docker compose pull` and
   `docker compose up -d` yourself, or use your own Compose files, set the ID
-  yourself **before** you update.
+  yourself **before** you update. If the listeners already stopped, run the
+  update helper or follow the steps below.
 
 #### Set the instance ID yourself
 
