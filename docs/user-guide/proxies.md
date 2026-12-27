@@ -145,7 +145,7 @@ Select a check's time to see the judge response.
 `DELETE /api/proxies` supports two body formats:
 
 1. JSON array of IDs: `[1,2,3]`
-2. Filter settings object (`scope`, protocol filters, timeout/retries, reputation labels, tag IDs)
+2. Filter settings object (`scope`, protocol filters, timeout/retries, reputation labels, tag IDs). `scope` is required and must be `"selected"` or `"all"`.
 
 ## Export proxies
 

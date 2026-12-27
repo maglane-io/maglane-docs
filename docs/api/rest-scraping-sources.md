@@ -120,11 +120,29 @@ Notes:
 
 Requires operator or higher in the selected workspace.
 
-Request body is an array of scrape source IDs:
+The request body is an array of scrape source IDs:
 
 ```json
 [12, 13, 14]
 ```
+
+It can also be a filter object:
+
+```json
+{
+  "scrapeSources": [12, 13, 14],
+  "filter": true,
+  "http": true,
+  "https": true,
+  "scope": "selected"
+}
+```
+
+`scope` is required in the object and must be `"selected"` or `"all"`. With
+`"selected"`, an empty `scrapeSources` list returns `400 Bad Request`. With
+`"all"`, send an empty `scrapeSources` list to delete every source that matches
+the filters. A missing or unknown `scope` returns `400 Bad Request` and deletes
+nothing. v2.2.0 and older treated it as `"all"`.
 
 Response is a JSON string, for example: `"Deleted 3 scraping sources."`.
 

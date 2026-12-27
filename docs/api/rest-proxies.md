@@ -454,6 +454,16 @@ Mode B: filter object.
 }
 ```
 
+`scope` is required in Mode B:
+
+- `"selected"` deletes only the IDs in `proxies` that also match the filters. An
+  empty `proxies` list returns `400 Bad Request`.
+- `"all"` ignores `proxies` and deletes every proxy in the workspace that
+  matches the filters. Without filters, it deletes all proxies in the workspace.
+
+A missing or unknown `scope` returns `400 Bad Request` and deletes nothing.
+v2.2.0 and older treated it as `"all"`.
+
 When `filter` is enabled, the optional `states` array accepts `active`, `paused`, and `archived` with ANY matching, for example `"states": ["paused", "archived"]`. The single `state` field remains supported. Omitting it includes all lifecycle states.
 
 When `filter` is enabled, `tagIds` uses the same ANY matching as proxy-list filtering.
