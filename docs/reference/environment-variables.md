@@ -248,11 +248,18 @@ stop all backend writers first and follow [Updating](../getting-started/updating
 
 Multi-instance identity:
 
-- `MAGLANE_INSTANCE_ID` (default hostname): stable identifier for backend instance ownership.
-- `MAGLANE_INSTANCE_ID_FILE`: optional file path fallback source for instance id.
+- `MAGLANE_INSTANCE_ID` (default empty): ID of this backend. Rotating proxies belong to one ID, so keep it stable, and unique for each backend that shares the database. It takes precedence over `MAGLANE_INSTANCE_ID_FILE`.
+- `MAGLANE_INSTANCE_ID_FILE` (backend default empty; the bundled Compose file sets `/app/data/instance_id`): file that stores the ID when `MAGLANE_INSTANCE_ID` is empty. If the file does not exist, the backend creates it with a random UUID. Keep it on a persistent volume, and do not share it between backends.
 - `MAGLANE_INSTANCE_NAME` (default `MAGLANE_INSTANCE_ID`): human-readable instance label.
 - `MAGLANE_INSTANCE_REGION` (default `Unknown`): region label.
-- `MAGLANE_INSTANCE_SCOPE`: optional scope label.
+- `MAGLANE_INSTANCE_SCOPE`: optional seed for the derived ID described below. Use a different value for each backend.
+
+Without `MAGLANE_INSTANCE_ID` and a usable file, the backend derives a UUID at
+startup. It uses `MAGLANE_INSTANCE_SCOPE` alone if that is set. Otherwise it
+combines the hostname, instance name and region, pod name and UID, listener port
+range, API port, and machine ID. A recreated container normally has a new
+hostname and therefore gets a new ID. Its rotating proxies then stay closed. See
+[Instance ID and rotating proxies](../getting-started/updating.md#instance-id-and-rotating-proxies).
 
 Optional HTTP/3 TLS files for rotating listeners:
 

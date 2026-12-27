@@ -84,6 +84,11 @@ Use an actual instance ID returned by `GET /api/rotatingProxies/instances`.
 The UI's instance selector uses this list. It includes instances with free
 listener ports; the example string above is a placeholder.
 
+The rotating proxy belongs to this instance ID, and only the backend with that
+ID opens its listener. If the ID changes, for example after a manual update, the
+listener stays closed. See
+[Instance ID and rotating proxies](../getting-started/updating.md#instance-id-and-rotating-proxies).
+
 ## Validation behavior
 
 - `name` is required and max length is 120

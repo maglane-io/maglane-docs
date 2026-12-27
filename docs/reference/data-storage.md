@@ -107,7 +107,8 @@ be deleted at any time; the next dashboard request rebuilds them. Dashboard chec
 figures read `workspace_usage_periods`.
 
 `proxy_daily_checks`, `proxy_check_totals` and `proxy_daily_check_proxy_backfills`
-are unused since v2.1.0. The migration in the next release deletes them. See
+no longer exist. v2.1.0 stopped using them, and the v2.2.0 migration deletes
+them. If you update from a version before v2.1.0, see
 [dropping the daily check counter tables](../getting-started/updating.md#dropping-the-daily-check-counter-tables)
 before updating several backends that share one database.
 
