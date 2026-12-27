@@ -19,6 +19,7 @@ proxy is usable. For the complete path, see
 | Login works, selected workspace fails | [Workspace permissions](#workspace-request-returns-403). |
 | Proxies are stored but not checked | [Capacity](#proxy-activation-returns-409), then [checker workflow](../user-guide/checker-and-judges.md). |
 | A source has no new proxies | [Source outcomes](#sources-stay-empty-or-scraping-stops). |
+| A listener refuses connections after an update | [Instance ID](#a-listener-refuses-connections-after-an-update). |
 | A listener has no usable upstreams | [Rotating pool guide](../user-guide/rotating-proxies.md). |
 | An alert has no message | [Delivery diagnosis](../user-guide/alerts.md#diagnose-an-unsent-notification). |
 
@@ -178,6 +179,34 @@ If creation succeeds but clients cannot connect, check the host port publication
 and firewall for that exact instance and transport. If clients connect but get
 no upstream route, inspect current TCP health and pool filters in the
 [rotator guide](../user-guide/rotating-proxies.md).
+
+## A listener refuses connections after an update
+
+The rotating proxy still appears in Maglane, but clients cannot connect to its
+port. Docker can also accept the connection and close it at once. The backend
+log shows no error.
+
+The usual cause is a changed instance ID. A backend opens only the listeners of
+rotating proxies that belong to its own ID. Without a stable ID, recreating the
+backend container changes it.
+
+1. List the IDs that own rotating proxies. An installation upgraded from Magpie
+   may use `-U magpie_user -d magpie`:
+
+   ```bash
+   docker compose exec postgres psql -U maglane_user -d maglane -c "SELECT instance_id, COUNT(*) FROM rotating_proxies GROUP BY instance_id;"
+   ```
+
+2. Compare them with the IDs of your running backends. `/healthz` returns the ID
+   as `instance_id`, and can need the
+   [observability token](#403-forbidden-on-healthz-readyz-or-metrics).
+   `GET /api/rotatingProxies/instances` lists the running backends with free
+   listener ports.
+3. If rotating proxies belong to an ID that no running backend has, follow
+   [Set the instance ID yourself](../getting-started/updating.md#set-the-instance-id-yourself).
+
+If the IDs match, check the published ports, the firewall, and the backend log
+for a listener that failed to start.
 
 ## Workspace request returns `403`
 

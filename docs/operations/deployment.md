@@ -142,9 +142,15 @@ Set each backend's identity:
 
 | Variable | Purpose |
 | --- | --- |
-| `MAGLANE_INSTANCE_ID` | Stable, unique instance ID. |
+| `MAGLANE_INSTANCE_ID` | Stable, unique instance ID. It decides which rotating listeners this backend opens. |
 | `MAGLANE_INSTANCE_NAME` | Label displayed in the UI. |
 | `MAGLANE_INSTANCE_REGION` | Region displayed for listener placement. |
+
+Set `MAGLANE_INSTANCE_ID` explicitly for every backend. Never give two running
+backends the same ID, and do not let them share one `backend_data` volume: it
+holds the `instance_id` file that the bundled Compose file uses when no ID is set.
+If an ID changes, the listeners of its rotating proxies stay closed. See
+[Instance ID and rotating proxies](../getting-started/updating.md#instance-id-and-rotating-proxies).
 
 Each instance reconciles its rotating listeners, by default every ten seconds.
 `ROTATING_PROXY_SYNC_INTERVAL_SECONDS` changes that interval. Client traffic
@@ -162,7 +168,7 @@ that handles names, networking, persistent storage, and port ownership.
 | --- | --- | --- |
 | `postgres_data` | Accounts, workspace resources, encrypted proxy credentials, history, settings, and outboxes. | Authoritative database state. |
 | `redis_data` | Queue payloads and schedules, leases, streams, revocations, and runtime coordination. | Must match the database backup. |
-| `backend_data` | Backend files, including an automatically generated JWT key. | Preserve with configuration and secrets. |
+| `backend_data` | Backend files, including an automatically generated JWT key and instance ID. | Preserve with configuration and secrets. |
 | `backend_browser_cache` | Chromium-related runtime cache. | Usually rebuildable. |
 
 The backend runs as UID/GID `65532` in a distroless image. It has no general

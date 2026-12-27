@@ -76,7 +76,9 @@ Another workspace's success cannot qualify this one either.
 
 If the pool is eligible but curl cannot connect, inspect the allocated listener
 port, selected instance, published Docker ports, firewall, listener protocol,
-and listener authentication. If the listener connects but the target refuses
+and listener authentication. If it stopped working after an update, check the
+[instance ID](../operations/troubleshooting.md#a-listener-refuses-connections-after-an-update).
+If the listener connects but the target refuses
 the request, inspect the upstream and target response.
 
 ## Inspect the local stack

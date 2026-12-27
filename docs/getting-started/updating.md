@@ -29,6 +29,8 @@ If your current installation still uses the Magpie name, read
    directory. They select your existing volumes and networks.
 5. Keep `PROXY_ENCRYPTION_KEY` and the JWT signing secret unchanged. Stop every
    backend instance before migration, including replicas on other hosts.
+6. If you use rotating proxies and update without the helper, set a
+   [stable instance ID](#instance-id-and-rotating-proxies) first.
 
 ```mermaid
 flowchart TD
@@ -139,6 +141,10 @@ backend production defaults, but the file selection still determines mounts,
 ports, and other Compose behavior.
 
 ## Manual production update
+
+If you use rotating proxies, set a
+[stable instance ID](#instance-id-and-rotating-proxies) before you pull the new
+images. Otherwise their listeners can stay closed after the update.
 
 Run this Bash block from the distribution directory. Add every custom overlay
 to every command, or persist the full list through `COMPOSE_FILE`.
@@ -307,7 +313,8 @@ workspace after the upgrade builds its snapshot and can briefly show
   the workspace was created. Existing installations see a lower total than
   before, which counted checks of the workspace's routes by any workspace.
 - `PROXY_DAILY_CHECK_RETENTION_DAYS` is removed. The per-route daily check
-  counters stop being written; their tables stay until the next release.
+  counters stop being written. v2.2.0
+  [drops their tables](#dropping-the-daily-check-counter-tables).
 - New optional settings tune snapshot builds: `DASHBOARD_BUILD_DEADLINE`,
   `DASHBOARD_BUILD_CLUSTER_LIMIT`, `DASHBOARD_BUILD_INSTANCE_LIMIT` and
   `DASHBOARD_BUILD_STATEMENT_CONCURRENCY`. See the
@@ -318,10 +325,10 @@ workspace after the upgrade builds its snapshot and can briefly show
 
 ### Dropping the daily check counter tables
 
-The release after the dashboard snapshot release drops `proxy_daily_checks`,
-`proxy_check_totals` and `proxy_daily_check_proxy_backfills`. Multi-instance
-installations must install the dashboard snapshot release before it and must
-not skip it: an older backend still writes daily counters, and its statistics
+The v2.2.0 migration drops `proxy_daily_checks`, `proxy_check_totals` and
+`proxy_daily_check_proxy_backfills`. Multi-instance installations must run the
+dashboard snapshot release, v2.1.0, on every instance first and must not skip
+it: an older backend still writes daily counters, and its statistics
 transactions fail once the tables are gone. Upgrades that skip releases keep
 the usual procedure of stopping every backend before migration.
 
@@ -343,9 +350,14 @@ responses, and reputation signals. No new environment settings are needed.
   reputation tables, and the backend does not serve until it finishes. A 1.1 GB
   test database took 49 seconds and shrank to 0.7 GB. Larger databases take
   longer.
-- **Allow disk space.** PostgreSQL keeps the old copy of a table until the new
-  one is complete. Before you start, have at least as much free space as the
-  database uses now.
+- **Allow disk space.** Have free space of at least twice the current database
+  size, plus a few GB for the write-ahead log. It must be free on the volume
+  that holds PostgreSQL. Do not count space that backups on that volume will
+  use. See [check the disk space](#check-the-disk-space).
+- **Resume after an interruption.** If the migration is interrupted, keep the
+  backends stopped and run it again. It continues with the rows that are not
+  converted yet. In a test it was killed six times, and every row was still
+  correct after resuming. If the disk was full, free space first.
 - **Stop every backend instance.** Older backends cannot read or write the
   converted tables.
 - **Keep the coordinated backup.** There is no in-place downgrade. To roll back,
@@ -355,6 +367,113 @@ Custom SQL that reads `proxy_statistics.check_evidence`,
 `proxy_statistics.response_body`, or `proxy_reputations.signals` must change.
 See the [storage reference](../reference/data-storage.md#postgresql).
 The `/api` responses keep their format.
+
+#### Check the disk space
+
+Read the current database size and the free space on its volume from your
+installation directory. Use your usual Compose file selection:
+
+```bash
+docker compose exec postgres psql -U maglane_user -d maglane -c "SELECT pg_size_pretty(pg_database_size(current_database()));"
+docker compose exec postgres df -h /var/lib/postgresql/data
+```
+
+These are the default database names. An installation upgraded from Magpie may
+use `-U magpie_user -d magpie`. Check `DB_USERNAME` and `DB_NAME` in `.env`.
+
+The migration needs this much space because it first updates every row of the
+check history and then rewrites all of its partitions in one statement.
+PostgreSQL keeps the old copies until that statement is complete.
+
+In one test with PostgreSQL 17, a database of 828 MB with 960,000 checks grew to
+2013 MB during the migration. That is 142% of its size in extra space, and the
+write-ahead log used another 1 GB. The migration took 41 seconds, and the
+database ended at 535 MB. Your data can need more time or space than either test
+database.
+
+### Instance ID and rotating proxies
+
+Every rotating proxy belongs to the instance ID of one backend. Only the backend
+with that ID opens its listener.
+
+Without `MAGLANE_INSTANCE_ID`, older installations derived the ID from the
+container hostname. Every update recreates the backend container, so the ID
+changed. The rotating proxies kept the old ID, and their listeners stayed closed
+without an error in the log.
+
+The bundled `docker-compose.yml` now sets `MAGLANE_INSTANCE_ID_FILE` to
+`/app/data/instance_id`. This file is on the backend data volume, so the ID
+survives when the container is recreated. `MAGLANE_INSTANCE_ID` still takes
+precedence over the file.
+
+You are affected if you have rotating proxies and never set an instance ID:
+
+- **With the update helper.** The Bash and PowerShell helpers and the Git
+  checkout wrappers find the ID that owns your rotating proxies before they
+  replace the container. They save it to `.env` as `MAGLANE_INSTANCE_ID`. They
+  change nothing if an ID is already configured or no rotating proxies exist.
+  If several backends are running or several IDs are possible, they print a
+  warning and continue without setting an ID. In that case, follow the steps
+  below.
+- **With a manual update.** If you run `docker compose pull` and
+  `docker compose up -d` yourself, or use your own Compose files, set the ID
+  yourself **before** you update.
+
+#### Set the instance ID yourself
+
+These steps also repair listeners that already stopped after an earlier update.
+Run them from your installation directory with your usual Compose file selection.
+
+1. List the IDs that own rotating proxies. An installation upgraded from Magpie
+   may use `-U magpie_user -d magpie`:
+
+   ```bash
+   docker compose exec postgres psql -U maglane_user -d maglane -c "SELECT instance_id, COUNT(*) FROM rotating_proxies GROUP BY instance_id;"
+   ```
+
+2. Add the ID from the result to `.env`:
+
+   ```ini
+   MAGLANE_INSTANCE_ID=the-id-from-the-result
+   ```
+
+   The bundled Compose file passes this setting to the backend. If you use your
+   own Compose file, add it to the `environment` of the backend service.
+
+3. Recreate the backend. Do this before you pull new images, so that it keeps
+   its current version:
+
+   ```bash
+   docker compose up -d backend
+   ```
+
+The listeners open again when the backend has started. Keep this ID in `.env`
+for later updates.
+
+If the list shows several IDs, first count the backends that share the database:
+
+- **One backend.** It can only have one ID. Earlier updates probably changed it
+  between creating rotating proxies. Choose the ID that owns the rotating
+  proxies you need. Then delete the others in Maglane and create them again.
+  They can get a different listener port. To see which rotating proxies belong
+  to each ID, run:
+
+  ```bash
+  docker compose exec postgres psql -U maglane_user -d maglane -c "SELECT instance_id, name, listen_port FROM rotating_proxies ORDER BY instance_id;"
+  ```
+
+- **Several backends.** Each backend needs its own unique ID. Give each one the
+  ID that owns the rotating proxies its clients connect to. While a backend
+  still opens its listeners, its `/healthz` response shows the right ID as
+  `instance_id`. This request can need the
+  [observability token](../operations/troubleshooting.md#403-forbidden-on-healthz-readyz-or-metrics).
+
+:::warning[Never share an instance ID]
+
+Never give two running backends the same ID. Do not copy `MAGLANE_INSTANCE_ID`
+or the `instance_id` file to another backend that uses the same database.
+
+:::
 
 ## Frontend and API compatibility
 
